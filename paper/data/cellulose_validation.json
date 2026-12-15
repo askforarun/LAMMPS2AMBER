@@ -1,0 +1,177 @@
+{
+  "date": "2026-12-15",
+  "fixture": "examples/cellulose_ibeta_finite/system.data",
+  "source_commit": "12c93f144303ea9ab3b52342256fb6ddcc91a4ff",
+  "lammps_openmm": {
+    "format_version": 1,
+    "snapshot": "system.data",
+    "snapshot_sha256": "bb3355c3f6b6c5a47887c3161410429262bc56888822c352a7140e676a917090",
+    "atoms": 3078,
+    "box_angstrom": [
+      35.7869,
+      53.52,
+      46.43910000000001
+    ],
+    "source_net_charge_e": 1.2989609388114332e-14,
+    "net_charge_tolerance_e": 1e-05,
+    "residue_blocks": [
+      [
+        171,
+        "CEL",
+        18
+      ]
+    ],
+    "elements": {},
+    "one_four_scaling": "glycam",
+    "assumed_lammps_settings": {
+      "mix": "arithmetic",
+      "special_bonds": "lj/coul 0 0 1"
+    },
+    "parmed_version": "4.3.1",
+    "files_sha256": {
+      "epoxy.prmtop": "9df02ebc0c1e164358eae9e4ea7ce1c07a30a8236cbd9b04a8806c3197fd053e",
+      "epoxy.inpcrd": "72ba3ccb14503e42f230740fc6ea6675d7e1b6cc6a9e4b5ab6d1519ac1c0e7c9"
+    },
+    "cutoff_angstrom": 10.0,
+    "requested_ewald_tolerance": 1e-06,
+    "lammps_kspace": "pppm",
+    "lammps_kspace_tolerance": 1e-06,
+    "lammps_settings": {
+      "mix": "arithmetic",
+      "special_bonds": "lj/coul 0 0 1"
+    },
+    "lj_tail_correction": false,
+    "lammps_coulomb_table": false,
+    "lammps_settings_source": "user",
+    "openmm_version": "8.6.1.dev-b399af4",
+    "openmm_platform": "CPU",
+    "max_abs_charge_error_e": 5.551115123125783e-17,
+    "openmm_minus_source_net_charge_e": -6.994405055138486e-15,
+    "lammps_version": "22 Jul 2025 - Update 4",
+    "openmm_kcal_per_mol": {
+      "bond": 4762.89039977452,
+      "angle": 771.5320807081894,
+      "torsion": 1086.681036899102,
+      "nonbonded": 13772.510049286277,
+      "potential": 20393.61356666809
+    },
+    "lammps_kcal_per_mol": {
+      "bond": 4762.89039977459,
+      "angle": 771.531972729781,
+      "torsion": 1086.6810368991,
+      "nonbonded": 13772.56577587211,
+      "potential": 20393.6691852756
+    },
+    "openmm_minus_lammps_kcal_per_mol": {
+      "bond": -7.003109203651547e-11,
+      "angle": 0.00010797840832310612,
+      "torsion": 2.0463630789890885e-12,
+      "nonbonded": -0.05572658583332668,
+      "potential": -0.05561860751186032
+    },
+    "tolerance_kcal_per_mol_per_atom": {
+      "bond": 1e-05,
+      "angle": 1e-05,
+      "torsion": 1e-05,
+      "nonbonded": 0.0001,
+      "potential": 0.0001
+    },
+    "term_counts": {
+      "bond": {
+        "lammps": 3204,
+        "openmm": 3204
+      },
+      "angle": {
+        "lammps": 5922,
+        "openmm": 5922
+      },
+      "torsion": {
+        "lammps": 11232,
+        "openmm": 11232
+      }
+    },
+    "max_abs_force_error_kcal_per_mol_angstrom": 0.0013457548424042898,
+    "rms_force_error_kcal_per_mol_angstrom": 0.00026464591408147575,
+    "force_tolerance_kcal_per_mol_angstrom": 0.05,
+    "failures": [],
+    "comparison_passed": true
+  },
+  "openmm_independent_reference": {
+    "engine": "openmm",
+    "version": "8.6.1.dev-b399af4",
+    "atoms": 3078,
+    "geometry": "Identical intact chains, using source image flags, for both topologies",
+    "lj_tail_correction": false,
+    "cutoff_angstrom": 10,
+    "scope": "Converted versus reference topology in the same engine; not a cross-engine comparison",
+    "reference_kcal_per_mol": {
+      "bond": 4762.890399774519,
+      "angle": 771.5319755518049,
+      "torsion": 1086.681036899102,
+      "nonbonded": 13772.510031051586,
+      "potential": 20393.61344327701
+    },
+    "converted_kcal_per_mol": {
+      "bond": 4762.890399774519,
+      "angle": 771.5320807081893,
+      "torsion": 1086.681036899102,
+      "nonbonded": 13772.510031051586,
+      "potential": 20393.613548433397
+    },
+    "converted_minus_reference_kcal_per_mol": {
+      "bond": 0.0,
+      "angle": 0.00010515638439301256,
+      "torsion": 0.0,
+      "nonbonded": 0.0,
+      "potential": 0.00010515638859942555
+    },
+    "tolerance_kcal_per_mol": {
+      "bond": 0.030780000000000002,
+      "angle": 0.030780000000000002,
+      "torsion": 0.030780000000000002,
+      "nonbonded": 0.3078,
+      "potential": 0.3078
+    },
+    "comparison_passed": true
+  },
+  "amber_independent_reference": {
+    "engine": "sander",
+    "version": "AmberTools sander Python API (installed version)",
+    "atoms": 3078,
+    "geometry": "Identical intact chains, using source image flags, for both topologies",
+    "lj_tail_correction": true,
+    "cutoff_angstrom": 10,
+    "scope": "Converted versus reference topology in the same engine; not a cross-engine comparison",
+    "reference_kcal_per_mol": {
+      "bond": 4762.890399774583,
+      "angle": 771.5319755518046,
+      "torsion": 1086.68103689911,
+      "nonbonded": 13725.327837896368,
+      "potential": 20346.431250121866
+    },
+    "converted_kcal_per_mol": {
+      "bond": 4762.890399774583,
+      "angle": 771.5320807081872,
+      "torsion": 1086.68103689911,
+      "nonbonded": 13725.327837896368,
+      "potential": 20346.43135527825
+    },
+    "converted_minus_reference_kcal_per_mol": {
+      "bond": 0.0,
+      "angle": 0.00010515638257402316,
+      "torsion": 0.0,
+      "nonbonded": 0.0,
+      "potential": 0.00010515638496144675
+    },
+    "tolerance_kcal_per_mol": {
+      "bond": 0.030780000000000002,
+      "angle": 0.030780000000000002,
+      "torsion": 0.030780000000000002,
+      "nonbonded": 0.3078,
+      "potential": 0.3078
+    },
+    "comparison_passed": true
+  },
+  "native_amber_version": "AmberTools 25",
+  "scope": "Single-point term/energy/force LAMMPS-OpenMM check, plus two separate within-engine comparisons against independent upstream AMBER topology; no dynamics or NPT validation."
+}

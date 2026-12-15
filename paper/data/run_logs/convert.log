@@ -1,0 +1,52 @@
+INFO: Reading LAMMPS data file: /tmp/lammps2amber-pz1lz1s2/snapshot.lammps
+INFO: Box dimensions (nm): 15.007 x 14.850 x 14.874
+INFO: Performing early validation...
+WARNING: Missing or empty optional sections: Impropers, Improper Coeffs
+INFO: Found 10 atom types
+INFO: Auto-generated atomtype names: {1: 'c1', 2: 'h1', 3: 'h2', 4: 'o1', 5: 'h3', 6: 'c2', 7: 'o2', 8: 'h4', 9: 'c3', 10: 'c4'}
+INFO: Found 347550 atoms, total charge: 1.764770e-11
+INFO: Using periodic dihedral function
+INFO: Found 350700 bonds, 659400 angles, 1035300 dihedrals, 0 impropers
+INFO: Finding 1-4 pairs using bfs method...
+INFO: Found 1058400 1-4 pairs
+INFO: Wrote /tmp/lammps2amber-pz1lz1s2/forcefield.itp
+INFO: Wrote /tmp/lammps2amber-pz1lz1s2/network.itp
+INFO: Wrote /tmp/lammps2amber-pz1lz1s2/topol.top
+INFO: Wrote /tmp/lammps2amber-pz1lz1s2/system.gro
+INFO: Conversion complete!
+{
+  "format_version": 1,
+  "snapshot": "data.anisocompression_lammps",
+  "snapshot_sha256": "1f2ab72f21da2139ba7c95cdbef22de5767c4218243251ff9890e4aa1a71ac4c",
+  "atoms": 347550,
+  "box_angstrom": [
+    150.07115387828463,
+    148.5042603134733,
+    148.73683172882278
+  ],
+  "source_net_charge_e": -9.325873406851315e-13,
+  "net_charge_tolerance_e": 1e-05,
+  "residue_blocks": [
+    [
+      150,
+      "PVA",
+      2100
+    ],
+    [
+      31,
+      "GLU",
+      1050
+    ]
+  ],
+  "elements": {},
+  "one_four_scaling": "amber",
+  "assumed_lammps_settings": {
+    "mix": "arithmetic",
+    "special_bonds": "amber"
+  },
+  "parmed_version": "4.3.1",
+  "files_sha256": {
+    "epoxy.prmtop": "4efb8f3dc4593146217c19e72c255a72ca83655a75ea9768ada8098f779149a1",
+    "epoxy.inpcrd": "bd4e760591afd9d727bb29d9f1d68682a1925935680eb2f270515a4435b5acbd"
+  }
+}

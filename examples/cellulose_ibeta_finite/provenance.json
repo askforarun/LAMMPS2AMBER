@@ -1,0 +1,76 @@
+{
+  "repository": "https://github.com/askforarun/cellulose-patina",
+  "commit": "12c93f144303ea9ab3b52342256fb6ddcc91a4ff",
+  "generated_from_pinned_source": true,
+  "prebuilt_data_downloaded": false,
+  "request": {
+    "face": [
+      1,
+      1,
+      0
+    ],
+    "layers": 3,
+    "chains_per_layer": 6,
+    "degree_polymerization": 8,
+    "chain_boundary": "finite",
+    "vacuum_angstrom": 30.0,
+    "surface_side": "both",
+    "padding_longitudinal_angstrom": 12.0,
+    "morphology": "slab",
+    "fibril_profile": null
+  },
+  "lammps": {
+    "data": "system.data",
+    "input": "in.lammps",
+    "atom_count": 3078,
+    "atom_types": [
+      "Ho",
+      "Oh",
+      "Cg",
+      "H2",
+      "Os",
+      "H1"
+    ],
+    "bond_count": 3204,
+    "angle_count": 5922,
+    "dihedral_count": 9504,
+    "one_four_pairs": 9072,
+    "one_four_scaling_groups": [
+      {
+        "coulomb": 1.0,
+        "lennard_jones": 1.0,
+        "type_pairs": 17
+      }
+    ],
+    "pair_style": "lj/cut/coul/long 10",
+    "special_bonds": "lj/coul 0.0 0.0 1.0",
+    "kspace": "pppm 1e-06",
+    "coulomb_table": false,
+    "scope": "single-point run 0 input; not a dynamics protocol"
+  },
+  "reference_amber_origin": "Independent upstream GLYCAM parameterization exported with ParmEd 4.3.1, not LAMMPS2AMBER output",
+  "atom_count": 3078,
+  "residue_count": 162,
+  "box_angstrom_degrees": [
+    35.7869,
+    53.52,
+    46.439099999999996,
+    90.0,
+    90.0,
+    90.0
+  ],
+  "files_sha256": {
+    "README.md": "24a92580717e7be18b735d45e989292c2c79be17a5c04681a63c6baa0193a9f6",
+    "in.lammps": "6d2c4b61c681f8dde932aac7990842861bda223694a834ef62429724b351bacd",
+    "system.data": "bb3355c3f6b6c5a47887c3161410429262bc56888822c352a7140e676a917090",
+    "render.py": "c9e32f44e9771ebf5d7af4f269870e8cb54d425cde62f79dfe168d0e9f91671d",
+    "reference.inpcrd": "da3ca5bb8febc1a575e79f4b1f33ac9c4c34ff71894d2651199a86aa19c1386b",
+    "generate.py": "14ab0e19ba95bcaf5e73e8a577e7da13556565964cf960c8829e127c16640f35",
+    "structure.png": "a31e447842f67777bf6d5922db70b0debfa518139eedee4c49ce9e5961046ca3",
+    "check_reference.py": "41df9daf6d2bd4daf8f211cc85c7044d18bc20d23da1205238d4e7e686ec1e43",
+    "structure.pdb": "856b5d2f497c8fa6d791f7dfa4c963fd30feba0665ae4025540a2e50ee3c69bb",
+    "reference.prmtop": "4ebebc8a32c6a95c1f6b23b6e5e5d2a571121ec711f8298215054723dc55193f"
+  },
+  "upstream_source_license": "GPL-3.0-or-later; https://github.com/askforarun/cellulose-patina/blob/12c93f144303ea9ab3b52342256fb6ddcc91a4ff/LICENSE",
+  "atom_order_note": "Source and reference use identical atom order; the tutorial assigns one whole chain per CEL residue. The reference keeps its 162 original GLYCAM/cap residues."
+}

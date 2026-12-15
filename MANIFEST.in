@@ -1,1 +1,3 @@
 include examples/binary_mixture.data
+recursive-include examples/cellulose_ibeta_finite *.data *.lammps *.prmtop *.inpcrd *.pdb *.png *.json *.py *.md
+include docs/validation/cellulose_ibeta.json

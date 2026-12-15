@@ -1,0 +1,17 @@
+# CellulosePatina GLYCAM_06j-1 system: single-point (run 0) input.
+# Plain Lennard-Jones cut-off (no shift, no tail correction) and PPPM.
+units real
+atom_style full
+boundary p p p
+bond_style harmonic
+angle_style harmonic
+dihedral_style fourier
+pair_style lj/cut/coul/long 10
+pair_modify mix arithmetic table 0
+special_bonds lj/coul 0.0 0.0 1.0
+read_data system.data
+kspace_style pppm 1e-06
+thermo_style custom step pe ebond eangle edihed evdwl ecoul elong
+thermo_modify norm no format float %.10f
+run 0
+quit 0

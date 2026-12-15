@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 import parmed
+from ._input import ONE_FOUR_SCALING, normalized_snapshot, pair_coefficients
 from ._lammps_to_gro import (
     ATOMIC_NUMBERS,
     build_gromacs_itps_and_gro_from_lammps,
@@ -25,6 +26,33 @@ NET_CHARGE_TOLERANCE = 1e-5  # elementary charges
 ASSUMED_LAMMPS_SETTINGS = {"mix": "arithmetic", "special_bonds": "amber"}
 
 
+def restore_nonbonded_parameters(structure, lines, lj14, coulomb14):
+    """Avoid LJ/mass rounding in the intermediate GROMACS text, including 1-4s."""
+    pairs = pair_coefficients(lines)
+    masses = {int(row[0]): float(row[1]) for row in
+              (line.split() for line in iter_data_lines(read_section(lines, "Masses")))}
+    rows = sorted((line.split() for line in iter_data_lines(read_section(lines, "Atoms"))),
+                  key=lambda row: int(row[0]))
+    for atom, row in zip(structure.atoms, rows):
+        atom_type = int(row[2])
+        epsilon, sigma = pairs[atom_type]
+        atom.atom_type.set_lj_params(epsilon, sigma * 2**(1 / 6) / 2)
+        atom.mass = masses[atom_type]
+    structure.adjust_types.clear()
+    types = {}
+    for adjustment in structure.adjusts:
+        i, j = adjustment.atom1.idx, adjustment.atom2.idx
+        ei, si = pairs[int(rows[i][2])]
+        ej, sj = pairs[int(rows[j][2])]
+        parameters = ((si + sj) / 2 * 2**(1 / 6), np.sqrt(ei * ej) * lj14, coulomb14)
+        if parameters not in types:
+            types[parameters] = parmed.topologyobjects.NonbondedExceptionType(
+                *parameters, list=structure.adjust_types)
+            structure.adjust_types.append(types[parameters])
+        adjustment.type = types[parameters]
+    structure.adjust_types.claim()
+
+
 def read_snapshot(data):
     lines = data.decode().splitlines()
     if not lines:
@@ -32,10 +60,7 @@ def read_snapshot(data):
     units = re.search(r"\bunits\s*=\s*(\w+)", lines[0])
     if units and units[1] != "real":
         raise ValueError("The converter requires LAMMPS real units")
-    if any(line.split()[-3:] == ["xy", "xz", "yz"]
-           or line.split()[-1:] in (["avec"], ["bvec"], ["cvec"])
-           for line in lines):
-        raise ValueError("The converter requires an orthorhombic box")
+    lines = normalized_snapshot(lines)
 
     allowed_styles = {
         "Atoms": {"full"},
@@ -49,7 +74,7 @@ def read_snapshot(data):
         styles = allowed_styles.get(section_name(line))
         if styles and annotation.strip() and annotation.split()[0] not in styles:
             raise ValueError(f"Unsupported style in {line.strip()}")
-    for section in ("PairIJ Coeffs", "Impropers"):
+    for section in ("Impropers",):
         if any(iter_data_lines(read_section(lines, section))):
             raise ValueError(f"{section} are outside the supported force-field scope")
 
@@ -72,15 +97,20 @@ def read_snapshot(data):
     return positions, charges, box
 
 
-def convert(data_file, output, residue_blocks, *, elements=None):
+def convert(data_file, output, residue_blocks, *, elements=None, one_four_scaling="amber"):
     """Write an AMBER bundle and return its manifest as a dictionary.
 
     Pass residue blocks as (atoms per residue, residue name, number of
     residues) in source atom-ID order. The output directory must be new.
     elements maps atom type IDs to element symbols, for types whose mass does
     not identify the element (repartitioned hydrogens or united atoms).
+    one_four_scaling selects existing uniform 'amber' or native 'glycam' scaling;
+    it does not assign force-field parameters.
     """
     data_file, output = Path(data_file), Path(output)
+    if one_four_scaling not in ONE_FOUR_SCALING:
+        raise ValueError("one_four_scaling must be 'amber' or 'glycam'")
+    lj14, coulomb14 = ONE_FOUR_SCALING[one_four_scaling]
     residue_blocks = tuple(residue_blocks)
     if not residue_blocks:
         raise ValueError("Supply at least one residue block")
@@ -108,7 +138,7 @@ def convert(data_file, output, residue_blocks, *, elements=None):
     with TemporaryDirectory(prefix="lammps2amber-") as temporary:
         work = Path(temporary)
         snapshot = work / "snapshot.lammps"
-        snapshot.write_bytes(data)
+        snapshot.write_text("\n".join(normalized_snapshot(data.decode().splitlines())) + "\n")
         build_gromacs_itps_and_gro_from_lammps(
             str(snapshot),
             forcefield_outfile=str(work / "forcefield.itp"),
@@ -119,7 +149,7 @@ def convert(data_file, output, residue_blocks, *, elements=None):
             residue_block_names=names,
             residue_block_counts=counts,
             elements=elements,
-            defaults=(1, 2, "yes", 0.5, 1 / 1.2),
+            defaults=(1, 2, "yes", lj14, coulomb14),
             total_charge_tolerance=NET_CHARGE_TOLERANCE,
             write_sorted_infile_copy=False,
         )
@@ -130,6 +160,7 @@ def convert(data_file, output, residue_blocks, *, elements=None):
             raise ValueError("Charges or atom order changed during topology export")
         for atom, charge in zip(structure.atoms, charges):
             atom.charge = charge
+        restore_nonbonded_parameters(structure, data.decode().splitlines(), lj14, coulomb14)
         structure.box = box
         prmtop, inpcrd = (work / name for name in AMBER_FILES)
         parmed.amber.AmberParm.from_structure(structure).save(str(prmtop))
@@ -148,7 +179,11 @@ def convert(data_file, output, residue_blocks, *, elements=None):
             "net_charge_tolerance_e": NET_CHARGE_TOLERANCE,
             "residue_blocks": residue_blocks,
             "elements": {str(key): symbol for key, symbol in elements.items()},
-            "assumed_lammps_settings": ASSUMED_LAMMPS_SETTINGS,
+            "one_four_scaling": one_four_scaling,
+            "assumed_lammps_settings": {
+                "mix": "arithmetic",
+                "special_bonds": "amber" if one_four_scaling == "amber" else "lj/coul 0 0 1",
+            },
             "parmed_version": parmed.__version__,
             "files_sha256": {name: sha256((work / name).read_bytes()).hexdigest()
                              for name in AMBER_FILES},

@@ -1,0 +1,23 @@
+	Command being timed: "lammps2amber validate /mnt/scratch/users/ass2009/hydrogel_simulation/workspace/90a60f1bf1d090ebe85d2fc4030c00c7/data.anisocompression_lammps --amber scratchpad/preprint_refresh_20261215/results/amber --out /mnt/scratch/users/ass2009/LAMMPS2AMBER/scratchpad/preprint_refresh_20261215/checked/energy --mix arithmetic --special-bonds amber"
+	User time (seconds): 186.95
+	System time (seconds): 7.65
+	Percent of CPU this job got: 102%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:09.03
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 7790520
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 5
+	Minor (reclaiming a frame) page faults: 2795215
+	Voluntary context switches: 4136
+	Involuntary context switches: 1998
+	Swaps: 0
+	File system inputs: 72
+	File system outputs: 612672
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

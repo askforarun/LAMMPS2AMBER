@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "lammps2amber"
 version = "0.1.1"
-description = "Convert GAFF-style LAMMPS epoxy snapshots into AMBER topologies and coordinates"
+description = "Convert supported LAMMPS force fields to AMBER files for OpenMM"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = ["numpy>=1.26", "ParmEd>=4.3"]

@@ -1,0 +1,145 @@
+\documentclass[journal=jcisd8,manuscript=article,layout=traditional]{achemso}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,booktabs,url}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\kcal}{kcal\,mol$^{-1}$}
+\newcommand{\forceunit}{kcal\,mol$^{-1}$\,\AA$^{-1}$}
+\input{data/results_macros}
+
+\author{Arun Srikanth Sridhar}
+\affiliation{Institute of Mechanical, Process and Energy Engineering, School of Engineering and Physical Sciences, Heriot-Watt University, Edinburgh EH14 4AS, United Kingdom}
+\email{a.sridhar@hw.ac.uk}
+
+\title{LAMMPS2AMBER: Converting LAMMPS Models to AMBER Files for OpenMM}
+\keywords{molecular dynamics, force-field conversion, periodic networks, cellulose, GLYCAM, OpenMM, LAMMPS}
+
+\begin{document}
+
+\begin{abstract}
+Transferring a molecular model between simulation engines requires preservation of its parameters, connectivity, and boundary conditions. LAMMPS2AMBER converts supported LAMMPS data files into AMBER topology and coordinate files for OpenMM, with a shared Python and command-line implementation. It preserves atom-ID order, supports conventional AMBER and native GLYCAM 1--4 scaling, and checks bonded terms, nonbonded parameters, masses, single-point energies, and forces. Three examples span a 16-atom mixture, a 3078-atom finite-chain cellulose I$\beta$ crystal slab, and a 347,550-atom poly(vinyl alcohol)--glutaraldehyde network. The cellulose conversion agrees with an independently generated GLYCAM AMBER reference to \CelluloseReferenceDifference{}~\kcal{} within both OpenMM and \code{sander}. For the network, all 2.331 million nonzero bonded terms match, the OpenMM--LAMMPS total-energy difference is \NetworkTotalAbsDifference{}~\kcal, and the maximum force-component difference is \NetworkMaxForce{}~\forceunit. Its winding rank of three prevents complete molecular unwrapping. Enabling periodic bonded terms alone leaves an error of \ExceptionErrorAbs{}~\kcal{} because 1--4 exceptions remain nonperiodic. The workflow combines parameter checks with energy and force comparisons while making this additional periodic requirement explicit. Validation covers single configurations; it does not establish equivalence of production dynamics or pressure coupling.
+\end{abstract}
+
+\section{Introduction}
+
+Models are commonly constructed in one molecular simulation engine and evaluated in another. File conversion is only one part of that transfer: the same coordinates and named force field can give different energies when units, parameter conventions, exclusions, or nonbonded settings differ. The SAMPL5 engine comparison demonstrated the importance of matching such choices and used ParmEd and InterMol to automate conversions.\cite{Shirts2017} Our related AMBER2LAMMPS tool addresses transfer in the AMBER-to-LAMMPS direction.\cite{SridharAMBER2LAMMPS2026}
+
+Several existing packages address related parts of this workflow. InterMol provides molecular-simulation format conversion, including native translations among LAMMPS, GROMACS, and Desmond, and uses ParmEd for AMBER-related routes.\cite{InterMolSoftware,Shirts2017} ParmEd provides topology and parameter manipulation and conversion between formats, including GROMACS and AMBER; it supplies the AMBER-writing stage used here.\cite{ParmEdSoftware} TopoTools and Moltemplate support topology manipulation and construction of LAMMPS models.\cite{LAMMPSEcosystem} LAMMPS2AMBER builds on this software ecosystem with a restricted LAMMPS input domain, explicit AMBER/GLYCAM scaling choices, and checks of periodic bonded and 1--4 interactions for the demonstrated percolating network. We do not present a comparative benchmark of these packages or infer their limitations from the cases tested here.
+
+The reverse direction is useful when a model has been assembled or crosslinked in LAMMPS and an AMBER-format representation is needed for OpenMM.\cite{Thompson2022,Eastman2024} The AMBER format is the output representation; conversion does not assign a new force field. Both synthetic polymer networks and carbohydrate crystals can require this route, but their nonbonded conventions need not be identical. Conventional AMBER scaling reduces 1--4 Lennard-Jones and Coulomb interactions, whereas native GLYCAM06 retains their full strengths.\cite{Wang2004,Kirschner2008}
+
+A second difficulty concerns periodic connectivity. A finite molecule crossing a box boundary can be made whole by selecting appropriate periodic images of its atoms. In a percolating covalent network, a path of bonds can return to a periodic image of its starting atom. No single image choice for each atom makes all of the network's bonded edges short simultaneously. Periodic nonbonded interactions alone therefore do not provide the necessary geometry for its bonds, angles, torsions, and 1--4 pairs.
+
+LAMMPS2AMBER addresses these issues within a defined input domain. We describe its conversion and validation procedures, test a finite molecular mixture and a native-GLYCAM cellulose slab, and examine a large polymer network that winds independently in three box directions. The network example also isolates the error caused by enabling periodic bonded terms while leaving 1--4 exceptions nonperiodic.
+
+\section{Methods}
+
+\subsection{Input domain and parameter conventions}
+
+The input is a LAMMPS data file with embedded coefficients, \code{real} units, and \code{atom\_style full}. The validated force-field forms are harmonic bonds and angles, Fourier torsions with positive integer multiplicities, 12--6 Lennard-Jones interactions with Lorentz--Berthelot mixing, and long-range Coulomb interactions. Source atom IDs must be unique and consecutive from 1 to $N$. Records may appear in any order; output atoms follow increasing source ID. Residues are specified as consecutive blocks in that order. They label the output and do not determine molecular connectivity, which comes from the full bond graph, including bonds between residue blocks.
+
+For the harmonic forms $U_b=K_b(r-r_0)^2$ and $U_a=K_a(\theta-\theta_0)^2$ used by LAMMPS, the corresponding OpenMM strengths are $2K_b$ and $2K_a$, because OpenMM includes a factor of one-half. Fourier amplitudes, multiplicities, and phases are retained in the form $K[1+\cos(n\phi-\delta)]$, with the required unit conversions. Lennard-Jones $\sigma$ denotes the zero-crossing distance, with $r_{\min}=2^{1/6}\sigma$.\cite{OpenMMForceDocs}
+
+Two uniform 1--4 conventions are available: conventional AMBER factors of $1/2$ for Lennard-Jones and $5/6$ for Coulomb, and native GLYCAM factors of one for both.\cite{LammpsSpecialBondsDocs,Kirschner2008} They correspond to AMBER divisors SCNB/SCEE of 2/1.2 and 1/1, respectively. The user selects the source convention; the tool does not infer it from atom or residue names.
+
+A complete explicit \code{PairIJ Coeffs} table is accepted when every cross coefficient agrees, within numerical precision, with arithmetic $\sigma$ and geometric $\epsilon$ mixing of its diagonal entries. Only then is it reduced to an equivalent per-type table for the internal translator. Arbitrary pair overrides, hybrid pair styles, mixed GLYCAM--GAFF2 scaling, nonzero box tilt, separate LAMMPS improper sections, and per-type cutoffs are outside the validated domain. A redundant all-zero tilt declaration is accepted as an orthogonal cell. Charges must be finite and the absolute source net charge must not exceed $10^{-5}\,e$.
+
+\subsection{Translation and provenance}
+
+The topology is first translated to an intermediate GROMACS representation,\cite{Abraham2015} using the bundled translator adapted from \code{lammps\_to\_gro}.\cite{SridharLammpsToGro2026} ParmEd reads this representation and writes the AMBER \code{prmtop}. Original charges, atomic masses, and Lennard-Jones parameters, including the selected 1--4 parameters, are restored before export to avoid their inheriting the intermediate text precision. Coordinates and the orthogonal box are written directly from the source to an AMBER \code{inpcrd}; the input file is not modified. Bonded parameters retain the intermediate writer's finite precision.
+
+A JSON manifest records input and output checksums, residue blocks, net charge, parameter convention, and library version. The Python API and command-line interface invoke the same conversion and validation functions. AMBER charges are written at finite precision, so a sum of small atom-wise rounding errors can exceed the source neutrality tolerance in a large system. The validator therefore checks both individual charge errors and a conservative accumulated bound derived from the output charge format.
+
+For an atom type with zero Lennard-Jones epsilon, the AMBER A and B coefficients are both zero and do not retain an identifiable sigma. The validator accepts a reader's arbitrary sigma placeholder only when both source and readback epsilon are zero; this does not change the potential.
+
+\subsection{Energy, force, and parameter checks}
+
+The exported AMBER files are read by OpenMM and compared with a LAMMPS \code{run 0} evaluation of the source configuration. All examples use a 10~\AA{} real-space cutoff and no constraints. OpenMM uses particle-mesh Ewald (PME) with requested tolerance $10^{-6}$. LAMMPS uses direct Ewald at $10^{-8}$ for the small mixture, and particle--particle particle--mesh (PPPM) at $10^{-6}$ for cellulose and the polymer network. Real-space Coulomb interpolation tables are disabled in LAMMPS. Lennard-Jones tail corrections are enabled in both engines for the mixture and network and disabled in both for the cellulose slab, matching the declared source model.
+
+Validation combines four kinds of checks:
+\begin{enumerate}
+\item \textbf{Bonded records.} Nonzero bond, angle, and Fourier torsion terms are compared by participating atoms and parameters. A term and its complete reversal are treated as equivalent. Zero-strength torsions are excluded from this count; some carry 1--4 information in the AMBER representation.
+\item \textbf{Particle and exception parameters.} Charges, masses, per-particle Lennard-Jones parameters, and active exception parameters are compared against the source and selected uniform 1--4 convention. The routine check does not independently enumerate the entire exclusion graph.
+\item \textbf{Energies.} For $\Delta E=E_{\mathrm{OpenMM}}-E_{\mathrm{LAMMPS}}$, the limits are $|\Delta E|/N\leq10^{-5}$~\kcal{} for each bonded component and $10^{-4}$~\kcal{} for the nonbonded and total potentials.
+\item \textbf{Forces.} No Cartesian force component may differ by more than 0.05~\forceunit. The maximum and root-mean-square differences are reported.
+\end{enumerate}
+These are numerical acceptance criteria, not proofs of exact Hamiltonian identity. Finite parameter-comparison tolerances allow sufficiently small perturbations. The LAMMPS data file also does not encode all input-script settings. Mixing and special-bond choices must be supplied or are explicitly reported as assumptions; tail corrections must likewise match the intended source calculation.
+
+\subsection{Percolation and periodic force geometry}
+
+The percolation analysis follows bonded paths while accumulating integer periodic translations, following the periodic-graph approach of Livraghi et al.\cite{Livraghi2021,SridharPercolation2026} The winding rank is the number of independent cycle translations. A path winding along a diagonal can touch all three axes while still having rank one; rank three requires three independent translations. Edge translations are inferred from nearest-image geometry. This assumption requires care in small cells, particularly when several bonds connect different images of the same atom pair or when an edge lies at a half-cell ambiguity.
+
+For the tested OpenMM AMBER reader, the created bonded forces and nonbonded exceptions were nonperiodic by default. The validator enables periodic geometry separately for the harmonic bond, harmonic angle, and periodic torsion forces, and for the nonbonded exceptions. The exception setting controls the 1--4 pairs and is not changed by making the bonded forces periodic.
+
+\subsection{Test systems and independent reference}
+
+The synthetic mixture contains four four-atom chains, three of one illustrative species and one of another. One finite chain crosses the periodic boundary of a 40~\AA{} cubic box. It is a small conversion fixture rather than a physical liquid model.
+
+The cellulose example is an unmodified I$\beta$ (110) slab generated with CellulosePatina at the pinned commit recorded in the reproducibility package.\cite{SridharCellulosePatina2026} Three layers of six chains, each containing eight glucose units and finite end caps, give 3078 atoms. The cell measures $35.7869\times53.52\times46.4391$~\AA$^3$, with a 12~\AA{} longitudinal gap and 30~\AA{} of vacuum normal to the slab. Its 18 covalent components each contain 171 atoms and have winding rank zero. This constructed, unequilibrated geometry tests a finite-chain crystalline model; it is not a covalently percolating crystal.
+
+For an independent parameterization reference, the upstream GLYCAM GROMACS topology and coordinates were exported separately to AMBER with ParmEd. This reference retains 162 GLYCAM and terminal residues; the conversion tutorial assigns one complete chain to each of 18 residues named CEL. Atom order and physical parameters are compared at a common intact-chain geometry. Converted and reference topologies are evaluated separately within OpenMM and within AmberTools 25 \code{sander}.\cite{Case2023} The \code{sander} comparison retains its PME defaults, including its dispersion correction, whereas the OpenMM cellulose comparison omits the correction. These within-engine comparisons do not assert equality of absolute energies across the two settings.
+
+The percolating example is a dry poly(vinyl alcohol) (PVA)--glutaraldehyde model from a related study.\cite{SridharNetworks2026} It comprises 2100 strands of 21 PVA repeat units and 1050 glutaraldehyde-based junctions, totaling 347,550 atoms in a $150.1\times148.5\times148.7$~\AA$^3$ cell. The idealized tetrafunctional junctions are topology-controlled surrogates; they are not an atom-for-atom account of the full acetalization reaction. The reported snapshot forms a single covalent component with winding rank three.
+
+All current comparisons use LAMMPS 22 Jul 2025 (Update 4), ParmEd 4.3.1, and the OpenMM 8.6.1 development build identified in the machine-readable reports, on the CPU platform. The network was processed in a Slurm allocation requesting 16~GiB and four CPU cores; OpenMM and LAMMPS energy calculations used one thread. Exact source hashes, software-file hashes, settings, and stage logs accompany the reports.
+
+\section{Results and Discussion}
+
+\subsection{Finite molecules and the cellulose crystal slab}
+
+The mixture passes all checks (Table~\ref{tab:summary}). This case covers repeated residues, two species, conventional AMBER scaling, and a finite chain crossing a periodic boundary.
+
+The cellulose conversion also passes all checks (Table~\ref{tab:summary}). All 3204 bonds, 5922 angles, and 11,232 nonzero Fourier terms match the source; the latter arise from 9504 dihedral records, some with multiple terms. The total-energy difference is \CelluloseDifference{}~\kcal{} and the maximum force-component difference is \CelluloseMaxForce{}~\forceunit. The complete explicit pair table is preserved through its verified equivalence to the supported mixing rule, and the native unscaled 1--4 interactions are retained.
+
+Within OpenMM, the converted and independently generated AMBER reference have identical nonbonded energies and differ in total energy by \CelluloseReferenceDifference{}~\kcal. The corresponding within-\code{sander} difference is also \CelluloseReferenceDifference{}~\kcal. The residual is confined to angles: the upstream LAMMPS export and independent reference contain slightly different equilibrium angles at finite text precision. Preserving the LAMMPS parameters rather than replacing them by the independent reference gives the measured small residual. This distinguishes parameter transfer from refitting the source model to a reference.
+
+\input{data/summary_table}
+
+\subsection{The percolating polymer network}
+
+The network conversion passes the same checks. All 350,700 bonds, 659,400 angles, and 1,320,900 nonzero Fourier terms match. The total-energy difference is \NetworkTotalDifference{}~\kcal, the largest force-component difference is \NetworkMaxForce{}~\forceunit, and the root-mean-square difference is \NetworkRmsForce{}~\forceunit. Component energies and acceptance limits are given in Table~\ref{tab:energy}.
+
+\input{data/network_energy_table}
+
+A separate graph-based check compares the full 1--4 pair set for this network. The \NetworkOneFourPairs{} pairs read by OpenMM agree with those derived from the LAMMPS bond graph. Atomic masses agree, and the largest per-atom Lennard-Jones discrepancies are \NetworkSigmaError{}~\AA{} in $\sigma$ and \NetworkEpsilonError{}~\kcal{} in $\epsilon$. The accumulated AMBER net-charge change is \NetworkNetChargeChange{}~$e$; its atom-wise errors and the output-format rounding bound remain within the charge checks. These comparisons complement the aggregate energies, which can conceal local errors.
+
+\subsection{Effect of incomplete periodic settings}
+
+Only \BoundaryBonds{} of the network's 350,700 bonds (\BoundaryFraction{}\%) cross a boundary in the stored coordinates. The longest stored bond is \LongestStoredBond{}~\AA{}, compared with \LongestNearestBond{}~\AA{} under minimum-image geometry. Consequently, a small fraction of boundary-spanning interactions can dominate the erroneous energy when nonperiodic bonded distances are used.
+
+\input{data/periodic_table}
+
+The default configuration produces an obvious failure, with a bond-energy error of approximately $3\times10^{10}$~\kcal. With periodic bonded terms enabled but nonperiodic exceptions retained, every bonded component agrees with the fully periodic result, yet the total remains lower by \ExceptionErrorAbs{}~\kcal{} (\ExceptionErrorPercent{}\% of the magnitude of the fully periodic potential). The cause is the nonperiodic distance used for particular boundary-spanning 1--4 pairs. A plausible total-energy scale therefore does not establish that the network has been transferred correctly. Both periodic switches are required for the tested network and reader settings.
+
+\subsection{Detection sensitivity and computational cost}
+
+An energy threshold normalized by atom count becomes permissive for a large system. The network's torsion-energy limit is 3.4755~\kcal, whereas the largest possible contribution of a single torsion term is 2.7~\kcal. Deleting such a term can remain below the energy limit; comparing the nonzero term records detects its absence.
+
+The cellulose mutation experiment provides a corresponding nonbonded example. Multiplying the AMBER Lennard-Jones A coefficients by 1.00002, while updating the manifest checksums, leaves a nonbonded energy difference of approximately 0.088~\kcal{}, below the 0.3078~\kcal{} limit. The direct parameter checks reject the modified topology. In contrast, a factor of 1.0000005 falls within the configured parameter and energy tolerances and is accepted. These controlled perturbations demonstrate both the value and the finite resolution of the checks; they do not establish sensitivity to every possible conversion error.
+
+For the recorded network run, conversion takes \ConversionMinutes{}~min with a peak resident memory of \ConversionMemory{}~GiB, and validation takes \ValidationMinutes{}~min with \ValidationMemory{}~GiB. These are observations for the recorded allocation and software snapshot, not a scaling study. The stage logs report separate process maxima, and a 16~GiB allocation accommodates this example. The large system was not run on the login node.
+
+\subsection{Scope and limitations}
+
+The results concern one configuration of each example. They do not validate equilibration, energy conservation, long-time dynamics, thermostats, barostats, or NPT virials. A single percolating network and a single finite-chain crystal slab are insufficient to establish coverage of all network or crystal chemistries. In particular, the cellulose result does not validate primitive crystals containing self-image or multiple-image bonds that the ordinary atom-pair representation cannot distinguish.
+
+The nonbonded checks inspect particle parameters and active exceptions, but they do not replace a complete independent exclusion-graph audit for every input. Settings absent from the data file remain a user responsibility, and the reader is not a general validator for every LAMMPS format or input-script model. The conversion domain excludes arbitrary nonbonded overrides and mixed GLYCAM--GAFF2 scaling. A passing single-point comparison establishes consistency only within that declared domain and the chosen tolerances.
+
+Finally, an AMBER-format file is not a guarantee that the model can be run unchanged in every AMBER engine. Finite molecules can be unwrapped for \code{sander}; the earlier wrapped-mixture control gives a bond energy above $4\times10^5$~\kcal. A genuinely percolating covalent network cannot be made whole this way. The network results therefore establish the tested OpenMM workflow, not native-AMBER support for percolating networks.
+
+\section{Conclusions}
+
+LAMMPS2AMBER transfers supported LAMMPS models into AMBER topology and coordinate files while preserving their source parameter convention. The finite cellulose example extends the demonstrated domain to native GLYCAM and checks the converted model against an independently generated AMBER reference. The large poly(vinyl alcohol)--glutaraldehyde example demonstrates why periodic bonded forces and periodic 1--4 exceptions must be considered separately. Combining term and parameter comparisons with energies and forces detects errors that an aggregate energy criterion can miss. The accompanying scripts, fixtures, manifests, and single-point reports make the demonstrated conversions reproducible within their stated numerical and physical scope.
+
+\section*{Data and Software Availability}
+
+The accompanying reproducibility package provides a source snapshot of LAMMPS2AMBER under the MIT license, the small-mixture and cellulose inputs, an independently generated cellulose AMBER reference, numerical reports, and manuscript-generation scripts. File manifests and SHA-256 hashes identify the software snapshot and benchmark inputs. The large-network input is publicly available in the versioned data archive at \url{https://doi.org/10.5281/zenodo.24640469}. The decompressed input from that archive was verified to have the same SHA-256 hash as the input used for the reported benchmark. The archive member path and verification record are included in the reproducibility package.
+
+\begin{acknowledgement}
+This work received no funding. OpenAI Codex and Anthropic Claude Code were used to assist software development, testing, numerical verification, literature checks, and preparation of manuscript text.
+\end{acknowledgement}
+
+\section*{Conflict of Interest}
+The author declares no competing financial interests.
+
+\bibliography{lammps2amber}
+\end{document}

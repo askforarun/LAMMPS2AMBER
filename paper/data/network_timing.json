@@ -1,0 +1,23 @@
+{
+  "convert": {
+    "wall_seconds": 345.98,
+    "max_rss_kib": 6443784,
+    "exit_status": 0
+  },
+  "validate": {
+    "wall_seconds": 189.03,
+    "max_rss_kib": 7790520,
+    "exit_status": 0
+  },
+  "network_checks": {
+    "wall_seconds": 112.66,
+    "max_rss_kib": 7242384,
+    "exit_status": 0
+  },
+  "allocation": {
+    "memory_requested_gib": 16,
+    "cpus_requested": 4,
+    "openmm_threads": 1,
+    "lammps_threads": 1
+  }
+}

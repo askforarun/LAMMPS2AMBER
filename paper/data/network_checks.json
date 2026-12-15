@@ -1,0 +1,71 @@
+{
+  "openmm_version": "8.6.1.dev-b399af4",
+  "measured_at_utc": "2026-12-15T16:57:41.177877+00:00",
+  "snapshot_sha256": "1f2ab72f21da2139ba7c95cdbef22de5767c4218243251ff9890e4aa1a71ac4c",
+  "prmtop_sha256": "4efb8f3dc4593146217c19e72c255a72ca83655a75ea9768ada8098f779149a1",
+  "inpcrd_sha256": "bd4e760591afd9d727bb29d9f1d68682a1925935680eb2f270515a4435b5acbd",
+  "openmm_default_periodic": {
+    "bond": false,
+    "angle": false,
+    "torsion": false,
+    "nonbonded": false
+  },
+  "energies_kcal_per_mol": {
+    "periodic": {
+      "bond": 229928.2361984652,
+      "angle": 336332.36850928894,
+      "torsion": 182786.87787389057,
+      "nonbonded": -860287.3830213805,
+      "potential": -111239.90043973585
+    },
+    "default": {
+      "bond": 30153897389.49096,
+      "angle": 1223892.5151079113,
+      "torsion": 185290.34911645667,
+      "nonbonded": -861786.7082784319,
+      "potential": 30154444785.646904
+    },
+    "bonded_periodic_only": {
+      "bond": 229928.2361984652,
+      "angle": 336332.36850928894,
+      "torsion": 182786.87787389057,
+      "nonbonded": -861786.7082784319,
+      "potential": -112739.22569678724
+    }
+  },
+  "bonds": {
+    "count": 350700,
+    "crossing_boundary": 4325,
+    "longest_stored_angstrom": 210.38441974828234,
+    "longest_minimum_image_angstrom": 1.7418072093207442
+  },
+  "max_abs_mass_error_dalton": 0.0,
+  "lennard_jones": {
+    "atoms": 347550,
+    "atoms_with_zero_epsilon": 44100,
+    "max_abs_sigma_error_angstrom": 1.2029288676274064e-09,
+    "max_abs_epsilon_error_kcal_per_mol": 1.8251478106634522e-10
+  },
+  "one_four_pairs": {
+    "lammps_bond_graph": 1058400,
+    "openmm": 1058400,
+    "identical": true,
+    "fully_excluded_pairs": 1010100,
+    "max_abs_charge_product_error_e2": 2.8097442428265396e-10,
+    "max_abs_epsilon_error_kcal_per_mol": 1.934954522997412e-10,
+    "max_abs_sigma_error_angstrom": 2.4129067632827628e-09
+  },
+  "torsion_terms": {
+    "count_including_zero_strength_carriers": 1551900,
+    "nonzero_count": 1320900,
+    "largest_possible_energy_kcal_per_mol": 2.7,
+    "per_atom_limit_for_system_kcal_per_mol": 3.4755000000000003
+  },
+  "percolation": {
+    "components": 1,
+    "largest_component_atoms": 347550,
+    "winding_rank": 3,
+    "fully_percolated": true
+  },
+  "peak_memory_gib": 6.9068756103515625
+}

@@ -24,8 +24,10 @@ The 347,550-atom poly(vinyl alcohol)–glutaraldehyde (PVA–glutaraldehyde)
 network, which percolates in XYZ, converted successfully and passed the term,
 energy, and force comparison between LAMMPS and OpenMM; see the
 [reference results](#reference-results).
-Bonded crystals are a supported class in principle when they meet the input
-restrictions; no crystal validation example is included here.
+A 3,078-atom finite-chain cellulose Iβ crystal slab also passes the
+LAMMPS–OpenMM checks and comparisons with an independent GLYCAM AMBER
+reference. See the [cellulose tutorial](examples/cellulose_ibeta_finite/README.md).
+Covalently percolating crystals remain outside the validated examples.
 
 - [First conversion: a 16-atom mixture](#first-conversion-a-16-atom-mixture)
 - [Input requirements](#input-requirements)
@@ -182,12 +184,17 @@ crosslinks join the polymer strands into a connected covalent network.
 
 The input uses LAMMPS `real` units, `atom_style full`, an orthorhombic
 periodic box, harmonic bonds and angles, Fourier proper torsions,
-arithmetic Lennard-Jones mixing, and AMBER 1–4 scaling. The tool reuses the
+arithmetic Lennard-Jones mixing, and uniform AMBER or native GLYCAM 1–4 scaling.
+Select the existing convention with `--one-four-scaling amber` (default) or
+`--one-four-scaling glycam`; this does not assign a new force field. The tool reuses the
 bundled LAMMPS parameter translator and ParmEd's AMBER writer. The topology
 comes from the full snapshot's bond graph, including bonds between residue
-blocks. Supported files contain embedded coefficients. Explicit cross-type
-pair coefficients, per-type cutoffs in `Pair Coeffs`, impropers, tilted boxes,
-and charged systems are rejected.
+blocks. Supported files contain embedded coefficients. A complete `PairIJ Coeffs`
+table is accepted only when every cross pair agrees with arithmetic sigma and
+geometric epsilon mixing. Pair overrides, per-type cutoffs, impropers, nonzero
+tilt factors and charged systems are rejected. Redundant zero tilt factors and
+comments on orthogonal box bounds are accepted. Mixed GLYCAM–GAFF2 1–4 scaling
+and hybrid pair styles are outside this route's scope.
 
 Bonded sections are optional: a snapshot without dihedrals, for example,
 converts normally. Elements are inferred from atomic masses. If a mass does
@@ -202,7 +209,8 @@ than a trajectory dump or an input script. Use `units real` (Å for lengths,
 kcal/mol for energies) and `atom_style full`. The file must contain atom
 and interaction counts, orthorhombic box bounds, `Masses`, `Atoms`, and
 the bonded connectivity and embedded coefficient sections needed by the
-model: `Pair Coeffs`, `Bond Coeffs`, `Angle Coeffs`, `Dihedral Coeffs`,
+model: `Pair Coeffs` (or a supported complete `PairIJ Coeffs` table),
+`Bond Coeffs`, `Angle Coeffs`, `Dihedral Coeffs`,
 `Bonds`, `Angles`, and `Dihedrals` where applicable. The force-field
 restrictions above still apply; units are a convention supplied by the
 LAMMPS setup, not inferred from the data file.
@@ -298,6 +306,26 @@ before evaluating it.
 | --- | ---: | --- | --- |
 | **Poly(vinyl alcohol) crosslinked with glutaraldehyde** | 347,550 | `150:PVA:2100`, `31:GLU:1050` | Polymer strands joined by covalent crosslinks into a single network containing every atom, with independent periodic winding along X, Y, and Z. |
 | Synthetic binary mixture | 16 | `4:ALK:3`, `4:ETH:1` | Three copies of one species, a second species, mixed nonbonded interactions, and one molecule crossing the box boundary. This is a portable fixture with illustrative parameters. |
+| **Finite-chain cellulose Iβ crystal slab** | 3,078 | `171:CEL:18` | Eighteen capped chains, native GLYCAM 1–4 scaling, explicit PairIJ coefficients, and an independent AMBER reference. |
+
+### Finite-chain cellulose Iβ crystal slab
+
+![Actual finite-chain cellulose Iβ fixture, with carbon in slate and oxygen in red; hydrogens omitted.](examples/cellulose_ibeta_finite/structure.png)
+
+This unmodified (110) slab has three layers, six chains per layer and eight
+glucose units per chain. Its 18 finite chains have winding rank zero. Run the
+[cellulose tutorial](examples/cellulose_ibeta_finite/README.md) to convert the
+original LAMMPS export from pinned CellulosePatina commit `12c93f1`, preserve
+native GLYCAM scaling with `--one-four-scaling glycam`, and validate with
+`--special-bonds 'lj/coul 0 0 1' --no-lj-tail`.
+
+The total OpenMM-minus-LAMMPS energy difference is **−0.05561861 kcal/mol**,
+and the maximum force-component difference is **0.00134575 kcal/mol/Å**.
+Within both OpenMM and AMBER `sander`, the converted topology differs from the
+independently generated GLYCAM AMBER reference by **+0.00010516 kcal/mol**.
+The [recorded results](docs/validation/cellulose_ibeta.json) distinguish these
+comparisons and their settings. These checks cover a finite-chain crystal
+slab, not a covalently percolating crystal.
 
 ### Poly(vinyl alcohol)–glutaraldehyde percolating network
 
@@ -369,8 +397,11 @@ assert report["comparison_passed"]
 
 Validation checks the snapshot and bundle hashes before comparing LAMMPS
 `run 0` (PPPM) with OpenMM's native AMBER reader (PME). Both use a 10 Å
-cutoff, LJ tail corrections, and the unconstrained potential. OpenMM
+cutoff, matching LJ tail settings, and the unconstrained potential. LJ tail
+corrections are enabled by default; use `--no-lj-tail` (Python `lj_tail=False`)
+when the source model has none, as in the cellulose example. OpenMM
 explicitly applies periodic boundaries to the bonded and 1–4 terms.
+The LAMMPS check uses analytic real-space Coulomb evaluation (`table 0`).
 The small fixture uses direct Ewald in LAMMPS at a requested tolerance
 of `1e-8`. The default PPPM settings produced a larger energy difference
 on this 16-atom system.
@@ -380,6 +411,8 @@ It also checks, independently of system size:
 - **Terms.** Every bond, angle, and torsion read by OpenMM must match the
   snapshot's atoms and parameters, so one missing torsion fails.
 - **Forces.** No force component may differ by more than 0.05 kcal/mol/Å.
+- **Nonbonded parameters.** Per-atom LJ parameters and masses, and active 1–4
+  parameters, are compared to the source and selected uniform scaling convention.
 - **Settings.** `--mix` and `--special-bonds` are applied in LAMMPS. A mixing
   rule that gives different parameters from arithmetic mixing fails.
   `lammps_settings_source` is `assumed` when you supply neither.

@@ -1,0 +1,16 @@
+\begin{table}
+\caption{Energy errors for incomplete periodic settings, relative to the fully periodic OpenMM network (\kcal). Nonbonded intermolecular PME remains periodic in every column; the switches concern bonded forces and exceptions.}
+\label{tab:periodic}
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Component & Default & Bonded only & Bonded and 1--4 \\
+\midrule
+Bond & $+3.02\times10^{10}$ & $0$ & $0$ \\
+Angle & $+887{,}560.1$ & $0$ & $0$ \\
+Torsion & $+2{,}503.5$ & $0$ & $0$ \\
+Nonbonded & $-1{,}499.3$ & $-1{,}499.3$ & $0$ \\
+Total & $+3.02\times10^{10}$ & $-1{,}499.3$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}

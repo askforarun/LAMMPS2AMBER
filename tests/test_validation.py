@@ -88,6 +88,13 @@ def test_example_passes_with_confirmed_settings(engines, tmp_path):
     assert report["comparison_passed"] and report["lammps_settings_source"] == "user"
 
 
+def test_zero_epsilon_type_accepts_arbitrary_reader_sigma(engines, tmp_path):
+    # AMBER A=B=0 stores no radius information. The oxygen charges still
+    # interact, but a reader's placeholder sigma cannot affect its LJ energy.
+    report = check(tmp_path, TEXT.replace("2 0.1700 3.00001", "2 0.0 0.0"))
+    assert report["comparison_passed"], report["failures"]
+
+
 def test_multiterm_torsions_pass(engines, tmp_path):
     report = check(tmp_path, TEXT.replace(
         "1 2 0.15 3 0.0 0.25 1 180.0", "1 3 0.15 3 0.0 0.25 1 180.0 0.7 2 180.0"))

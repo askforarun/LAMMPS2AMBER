@@ -22,6 +22,7 @@ from typing import Any
 import numpy as np
 
 from ._lammps_to_gro import _find_section_bounds, iter_data_lines, read_section, section_name
+from ._input import orthorhombic_lines
 
 logger = logging.getLogger(__name__)
 
@@ -118,7 +119,7 @@ def read_lammps_data(filename: str) -> LammpsData:
 
     logger.info("Reading: %s", filename)
     with open(filename) as f:
-        lines = f.readlines()
+        lines = orthorhombic_lines(f.readlines())
 
     # The first line is a free-form title; read_section skips it.
     atoms_header = next((line for line in lines[1:] if section_name(line) == "Atoms"), None)

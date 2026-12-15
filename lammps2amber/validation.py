@@ -13,6 +13,7 @@ from tempfile import TemporaryDirectory
 import numpy as np
 
 from ._lammps_to_gro import iter_data_lines, read_section
+from ._input import ONE_FOUR_SCALING, normalized_snapshot, pair_coefficients
 from .conversion import (
     AMBER_FILES,
     ASSUMED_LAMMPS_SETTINGS,
@@ -138,6 +139,9 @@ def compare_terms(source, converted):
 
 def mixing_is_equivalent(lines, mix):
     """Return whether mix gives the same LJ parameters as arithmetic mixing."""
+    if _rows(read_section(lines, "PairIJ Coeffs")):
+        pair_coefficients(lines)
+        return True  # Every cross pair is explicit; pair_modify mix is unused.
     used = {row[2] for row in _rows(read_section(lines, "Atoms"))}
     active = {(float(row[1]), float(row[2])) for row in _rows(read_section(lines, "Pair Coeffs"))
               if row[0] in used and float(row[1]) != 0}
@@ -145,7 +149,51 @@ def mixing_is_equivalent(lines, mix):
     return mix == "arithmetic" or len({sigma for _, sigma in active}) <= 1
 
 
-def openmm_energies(bundle, positions, charges, box, platform_name):
+def compare_nonbonded(system, force, lines, charges, one_four_scaling):
+    """Check LJ parameters, masses and active 1-4 parameters independently of geometry."""
+    from openmm import unit
+
+    atoms = sorted(_rows(read_section(lines, "Atoms")), key=lambda row: int(row[0]))
+    lj = pair_coefficients(lines)
+    masses = {int(row[0]): float(row[1]) for row in _rows(read_section(lines, "Masses"))}
+    expected = np.array([lj[int(row[2])] for row in atoms])  # epsilon, sigma
+    parameters = [force.getParticleParameters(i) for i in range(len(atoms))]
+    epsilons = np.array([p[2].value_in_unit(unit.kilocalories_per_mole) for p in parameters])
+    sigmas = np.array([p[1].value_in_unit(unit.angstrom) for p in parameters])
+    # Intermediate GROMACS text has six decimals in nm and kJ/mol.
+    failures = []
+    if not np.allclose(epsilons, expected[:, 0], atol=2e-7, rtol=1e-6):
+        failures.append("LJ epsilon parameters differ from the snapshot")
+    # A=B=0 in prmtop cannot encode sigma for a zero-epsilon type. Readers may
+    # return an arbitrary placeholder; sigma has no physical effect in that case.
+    active_lj = (epsilons != 0) | (expected[:, 0] != 0)
+    if not np.allclose(sigmas[active_lj], expected[active_lj, 1], atol=6e-6, rtol=1e-6):
+        failures.append("LJ sigma parameters differ from the snapshot")
+    found_mass = [system.getParticleMass(i).value_in_unit(unit.dalton) for i in range(len(atoms))]
+    if not np.allclose(found_mass, [masses[int(row[2])] for row in atoms], atol=5.1e-6, rtol=0):
+        failures.append("Particle masses differ from the snapshot")
+    lj14, coulomb14 = ONE_FOUR_SCALING[one_four_scaling]
+    mismatches = 0
+    for index in range(force.getNumExceptions()):
+        i, j, q, sigma, epsilon = force.getExceptionParameters(index)
+        q = q.value_in_unit(unit.elementary_charge**2)
+        epsilon = epsilon.value_in_unit(unit.kilocalories_per_mole)
+        if q == 0 and epsilon == 0:
+            continue  # Exclusions have no active LJ or Coulomb parameter.
+        expected_epsilon = np.sqrt(expected[i, 0] * expected[j, 0]) * lj14
+        expected_sigma = (expected[i, 1] + expected[j, 1]) / 2
+        same = np.isclose(q, charges[i] * charges[j] * coulomb14, atol=5e-8, rtol=1e-6)
+        same &= np.isclose(epsilon, expected_epsilon, atol=3e-7, rtol=1e-6)
+        if epsilon != 0 or expected_epsilon != 0:
+            same &= np.isclose(sigma.value_in_unit(unit.angstrom), expected_sigma, atol=6e-6, rtol=1e-6)
+        mismatches += not same
+    if mismatches:
+        failures.append(f"1-4 parameters differ in {mismatches} active exceptions")
+    return failures
+
+
+def openmm_energies(bundle, positions, charges, box, platform_name, *, lj_tail=True,
+                    source_lines=None, one_four_scaling="amber"):
     if platform_name == "CPU":
         os.environ.setdefault("OPENMM_CPU_THREADS", "1")
     import openmm as mm
@@ -154,10 +202,10 @@ def openmm_energies(bundle, positions, charges, box, platform_name):
     restart = app.AmberInpcrdFile(str(bundle / AMBER_FILES[1]))
     topology = app.AmberPrmtopFile(str(bundle / AMBER_FILES[0]), periodicBoxVectors=restart.boxVectors)
     xyz = restart.positions.value_in_unit(unit.angstrom)
-    lengths = np.diag(restart.boxVectors.value_in_unit(unit.angstrom))
     if not np.allclose(xyz, positions, atol=5.1e-8, rtol=0):
         raise ValueError("AMBER restart coordinates differ from the LAMMPS snapshot")
-    if not np.allclose(lengths, box[:3], atol=5.1e-8, rtol=0):
+    vectors = restart.boxVectors.value_in_unit(unit.angstrom)
+    if not np.allclose(vectors, np.diag(box[:3]), atol=5.1e-8, rtol=0):
         raise ValueError("AMBER restart box differs from the LAMMPS snapshot")
 
     system = topology.createSystem(
@@ -176,6 +224,7 @@ def openmm_energies(bundle, positions, charges, box, platform_name):
         mm.PeriodicTorsionForce: "torsion",
         mm.NonbondedForce: "nonbonded",
     }
+    nonbonded_failures = []
     for force in system.getForces():
         name = groups.get(type(force))
         if name is None:
@@ -187,7 +236,10 @@ def openmm_energies(bundle, positions, charges, box, platform_name):
                 for index in range(len(charges))
             ]
             force.setExceptionsUsePeriodicBoundaryConditions(True)
-            force.setUseDispersionCorrection(True)
+            force.setUseDispersionCorrection(lj_tail)
+            if source_lines is not None:
+                nonbonded_failures = compare_nonbonded(system, force, source_lines, charges,
+                                                       one_four_scaling)
         else:
             # The covalent network spans the box and cannot be made whole.
             force.setUsesPeriodicBoundaryConditions(True)
@@ -214,10 +266,10 @@ def openmm_energies(bundle, positions, charges, box, platform_name):
         unit.kilocalories_per_mole / unit.angstrom
     )
     return (energies, forces, openmm_terms(system), mm.version.version,
-            max_charge_error, net_charge_error)
+            max_charge_error, net_charge_error, nonbonded_failures)
 
 
-def lammps_energies(executable, output, kspace, mix, special_bonds):
+def lammps_energies(executable, output, kspace, mix, special_bonds, *, lj_tail=True):
     # The write_data snapshot has all active coefficients. Set pair_style before
     # read_data so LAMMPS reads those coefficients directly from the snapshot.
     (output / "in.energy").write_text(f"""units real
@@ -228,7 +280,7 @@ angle_style harmonic
 dihedral_style fourier
 special_bonds {special_bonds}
 pair_style lj/cut/coul/long {CUTOFF_ANGSTROM}
-pair_modify mix {mix} tail yes
+pair_modify mix {mix} tail {'yes' if lj_tail else 'no'} table 0
 read_data snapshot.lammps
 kspace_style {kspace} {LAMMPS_KSPACE_TOLERANCES[kspace]}
 thermo_style custom step ebond eangle edihed evdwl ecoul elong pe
@@ -253,7 +305,7 @@ write_dump all custom lammps_forces.txt id fx fy fz modify sort id format float 
 
 
 def validate(data_file, bundle, output, *, lmp="lmp", platform="CPU", kspace="pppm",
-             mix=None, special_bonds=None):
+             mix=None, special_bonds=None, lj_tail=True):
     """Compare LAMMPS and OpenMM terms, energies, and forces; return the report.
 
     Pass a bundle from convert() and a new output directory. Inspect
@@ -261,10 +313,14 @@ def validate(data_file, bundle, output, *, lmp="lmp", platform="CPU", kspace="pp
 
     The data file does not record the mixing rule or 1-4 scaling. Pass the
     pair_modify mix value and special_bonds arguments of your simulation to
-    check them; otherwise they are assumed to be arithmetic and amber.
+    check them; otherwise arithmetic mixing and the conversion's 1-4 preset
+    are assumed. lj_tail enables or disables dispersion corrections in both
+    engines (default True).
     Input or engine errors raise exceptions.
     """
     data_file, bundle, output = Path(data_file), Path(bundle), Path(output)
+    if not isinstance(lj_tail, bool):
+        raise ValueError("lj_tail must be True or False")
     if kspace not in LAMMPS_KSPACE_TOLERANCES:
         raise ValueError("LAMMPS kspace must be 'pppm' or 'ewald'")
     settings = {"mix": mix, "special_bonds": special_bonds}
@@ -284,10 +340,16 @@ def validate(data_file, bundle, output, *, lmp="lmp", platform="CPU", kspace="pp
     manifest = json.loads((bundle / "conversion.json").read_text())
     if manifest.get("format_version") != 1:
         raise ValueError("Unsupported conversion manifest version")
+    one_four_scaling = manifest.get("one_four_scaling", "amber")
+    if one_four_scaling not in ONE_FOUR_SCALING:
+        raise ValueError("Unknown one_four_scaling in conversion manifest")
+    if special_bonds is None and one_four_scaling == "glycam":
+        settings["special_bonds"] = "lj/coul 0 0 1"
     data = data_file.read_bytes()
     if sha256(data).hexdigest() != manifest["snapshot_sha256"]:
         raise ValueError("The supplied snapshot differs from the converted snapshot")
     positions, charges, box = read_snapshot(data)
+    lines = normalized_snapshot(data.decode().splitlines())
     if min(box[:3]) <= 2 * CUTOFF_ANGSTROM:
         raise ValueError("Each box length must exceed twice the validation cutoff")
 
@@ -299,18 +361,19 @@ def validate(data_file, bundle, output, *, lmp="lmp", platform="CPU", kspace="pp
             if sha256(content).hexdigest() != manifest["files_sha256"][name]:
                 raise ValueError(f"{name} differs from the converted file")
             (work / name).write_bytes(content)
-        openmm, openmm_forces, terms, version, max_charge_error, net_charge_error = (
-            openmm_energies(work, positions, charges, box, platform)
+        openmm, openmm_forces, terms, version, max_charge_error, net_charge_error, nonbonded_failures = (
+            openmm_energies(work, positions, charges, box, platform, lj_tail=lj_tail,
+                            source_lines=lines, one_four_scaling=one_four_scaling)
         )
-    lines = data.decode().splitlines()
     term_counts, failures = compare_terms(source_terms(lines), terms)
-    if not mixing_is_equivalent(lines, settings["mix"]):
+    failures.extend(nonbonded_failures)
+    if not mixing_is_equivalent(data.decode().splitlines(), settings["mix"]):
         failures.append(f"the conversion assumes arithmetic mixing, not {settings['mix']}")
 
     output.mkdir(parents=True, exist_ok=False)
     (output / "snapshot.lammps").write_bytes(data)
     lammps, lammps_forces, lammps_version = lammps_energies(
-        executable, output, kspace, settings["mix"], settings["special_bonds"]
+        executable, output, kspace, settings["mix"], settings["special_bonds"], lj_tail=lj_tail
     )
     if lammps_forces.shape != openmm_forces.shape:
         raise ValueError("LAMMPS and OpenMM returned different numbers of forces")
@@ -330,6 +393,8 @@ def validate(data_file, bundle, output, *, lmp="lmp", platform="CPU", kspace="pp
         "lammps_kspace": kspace,
         "lammps_kspace_tolerance": LAMMPS_KSPACE_TOLERANCES[kspace],
         "lammps_settings": settings,
+        "lj_tail_correction": lj_tail,
+        "lammps_coulomb_table": False,
         "lammps_settings_source": ("user" if len(given) == len(settings)
                                    else "partly assumed" if given else "assumed"),
         "openmm_version": version,

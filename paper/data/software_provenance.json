@@ -1,0 +1,33 @@
+{
+  "collected_at_utc": "2026-12-15T16:59:51.633582+00:00",
+  "code_files_sha256": {
+    "lammps2amber/__init__.py": "5191c4b9d907d61b93760a8f0f4d179cdec8f15f2f3e1e81e95de27533c64127",
+    "lammps2amber/_input.py": "cc444c36131111801cc2574de40af4590ccaab52581f43f5ce1395105b9ba228",
+    "lammps2amber/_lammps_to_gro.py": "345fc07ef0e2d67b8ed5ca06c07367001b1b157761c8d39870d649215debcdf5",
+    "lammps2amber/cli.py": "6891cc03fea2314dbf1eda545a3d66d14073e1787c81c7b7008f1872df5ea3e2",
+    "lammps2amber/conversion.py": "7d2272224597a356698a49e82cd5f44b2ea2081bc3efa25b3860c80a2135a3dc",
+    "lammps2amber/percolation.py": "81dccafec5783d9c755fba9d96527ba84f6781baddb53cfb1af4a2f7b47ac97d",
+    "lammps2amber/validation.py": "29618250a7b1a5dce6dd5fc9c8343fbecc8f750851b341cbc09ecfc9233894fb",
+    "pyproject.toml": "bebad5a1ba03d77fce0f24a3f01dae10050a75304a1bb82d4822fa275f19ceb7"
+  },
+  "data_files_sha256": {
+    "network_checks.json": "fcaae75a1da085976aa62a1cd1d9c07ad010fbd2dfea429a886edd1f0541e7e8",
+    "cellulose_validation.json": "3b3e55e882326e1dc0ef9f23e7397b7c8a863d66d83f94685a5400dad8c0c901",
+    "network_energy.json": "c68d5d84fb4320c9ef15b05e3671b99591f915d5493ced9f40b030e5a88d3429",
+    "mutation_below_tolerance.json": "3c4dfccac86b9747ca77ea5b1f24b59fa92e1439b76dead41c6caf67198a24bb",
+    "mutation_detected.json": "7c1684f095dd794d481d5d14e0e7023d1415d7b2029a49fc529e27f80ec58745",
+    "network_timing.json": "f9479408910cc034a776b109f32b15543db2c3caa40dfb38f1a39609880d4aa3",
+    "mixture_energy.json": "7d714cb39f1c955661ffa103e376e58fcc792354ce42716aab840d64c1de7c03",
+    "network_archive.json": "4946f52b50f61c0b00d5cee6699eeb2371e9996e9cc22d93cc689eebff7a459d"
+  },
+  "conversion_stage_directory": "scratchpad/preprint_refresh_20261215/results",
+  "validation_stage_directory": "scratchpad/preprint_refresh_20261215/checked",
+  "note": "Source-file hashes identify the measured working-tree snapshot supplied in the accompanying reproducibility package.",
+  "source_archive": "lammps2amber-source.tar.gz",
+  "source_archive_sha256": "5e36ebed26afcdf06c2718fc5d5cb5dc903f5a57a5b13febd4e076b14593b71f",
+  "manuscript_author_statements": {
+    "funding": "This work received no funding.",
+    "competing_interests": "The author declares no competing financial interests.",
+    "confirmed_by_author_on": "2026-12-15"
+  }
+}

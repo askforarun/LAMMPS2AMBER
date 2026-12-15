@@ -1,0 +1,99 @@
+{
+  "format_version": 1,
+  "snapshot": "binary_mixture.data",
+  "snapshot_sha256": "9b8895d20ea68325de263850111261747633adcd5185f099dfb87a55e6854dc6",
+  "atoms": 16,
+  "box_angstrom": [
+    40.0,
+    40.0,
+    40.0
+  ],
+  "source_net_charge_e": 8.326672684688674e-17,
+  "net_charge_tolerance_e": 1e-05,
+  "residue_blocks": [
+    [
+      4,
+      "ALK",
+      3
+    ],
+    [
+      4,
+      "ETH",
+      1
+    ]
+  ],
+  "elements": {},
+  "one_four_scaling": "amber",
+  "assumed_lammps_settings": {
+    "mix": "arithmetic",
+    "special_bonds": "amber"
+  },
+  "parmed_version": "4.3.1",
+  "files_sha256": {
+    "epoxy.prmtop": "853134f18a0d891fedcaa3e0fcf1f68a83411cf209bb6b8d7a19094a58bc129e",
+    "epoxy.inpcrd": "6c80e673a8e96dd7a6ab6afbcef47ed93fdcecd0ea8333d5b529fe77e876b50a"
+  },
+  "cutoff_angstrom": 10.0,
+  "requested_ewald_tolerance": 1e-06,
+  "lammps_kspace": "ewald",
+  "lammps_kspace_tolerance": 1e-08,
+  "lammps_settings": {
+    "mix": "arithmetic",
+    "special_bonds": "amber"
+  },
+  "lj_tail_correction": true,
+  "lammps_coulomb_table": false,
+  "lammps_settings_source": "user",
+  "openmm_version": "8.6.1.dev-b399af4",
+  "openmm_platform": "CPU",
+  "max_abs_charge_error_e": 2.7755575615628914e-17,
+  "openmm_minus_source_net_charge_e": -1.249000902703301e-16,
+  "lammps_version": "22 Jul 2025 - Update 4",
+  "openmm_kcal_per_mol": {
+    "bond": 7.9252608597039975,
+    "angle": 10.02218262109688,
+    "torsion": 2.494191745839855,
+    "nonbonded": 11.068032206248274,
+    "potential": 31.509667432889003
+  },
+  "lammps_kcal_per_mol": {
+    "bond": 7.92526085970385,
+    "angle": 10.0221824148698,
+    "torsion": 2.4941917476754,
+    "nonbonded": 11.067936336895926,
+    "potential": 31.5095713591449
+  },
+  "openmm_minus_lammps_kcal_per_mol": {
+    "bond": 1.474376176702208e-13,
+    "angle": 2.0622707985751276e-07,
+    "torsion": -1.8355450492890668e-09,
+    "nonbonded": 9.586935234828786e-05,
+    "potential": 9.607374410336433e-05
+  },
+  "tolerance_kcal_per_mol_per_atom": {
+    "bond": 1e-05,
+    "angle": 1e-05,
+    "torsion": 1e-05,
+    "nonbonded": 0.0001,
+    "potential": 0.0001
+  },
+  "term_counts": {
+    "bond": {
+      "lammps": 12,
+      "openmm": 12
+    },
+    "angle": {
+      "lammps": 8,
+      "openmm": 8
+    },
+    "torsion": {
+      "lammps": 8,
+      "openmm": 8
+    }
+  },
+  "max_abs_force_error_kcal_per_mol_angstrom": 2.6057206182095172e-05,
+  "rms_force_error_kcal_per_mol_angstrom": 8.166706952217e-06,
+  "force_tolerance_kcal_per_mol_angstrom": 0.05,
+  "failures": [],
+  "comparison_passed": true
+}

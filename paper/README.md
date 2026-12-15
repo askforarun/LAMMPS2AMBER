@@ -129,6 +129,9 @@ The acknowledgements disclose AI assistance. No computing acknowledgement has
 been added without author confirmation. Editorial reminders have been removed
 from the manuscript; the author should review and approve the submission files.
 
+The public software repository is https://github.com/askforarun/LAMMPS2AMBER.
+Commit `68e9732` contains the tested software and benchmark materials.
+
 Upload `lammps2amber-preprint.zip` as the accompanying reproducibility material
 where the submission service supports it. It contains the software snapshot;
 the manuscript does not claim that this package already has a public DOI.

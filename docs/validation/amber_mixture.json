@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-15",
+  "fixture": "examples/binary_mixture.data",
+  "atoms": 16,
+  "engine": "AmberTools25 sander Python API",
+  "openmm_version": "8.6.1.dev-b399af4",
+  "coordinate_preparation": "Add 40 angstrom to X of atoms 2, 3, 4 using source image flags; no atom reordering or topology changes.",
+  "amber_settings": {
+    "pme_input_defaults": true,
+    "cut_angstrom": 10.0,
+    "ntb": 1,
+    "ntc": 1,
+    "ntf": 1
+  },
+  "amber_unwrapped_kcal_per_mol": {
+    "bond": 7.925260859703814,
+    "angle": 10.022182621096842,
+    "torsion": 2.494191747675398,
+    "nonbonded": 11.067210792932514,
+    "potential": 31.508846021408566
+  },
+  "openmm_kcal_per_mol": {
+    "bond": 7.9252608597039975,
+    "angle": 10.02218262109688,
+    "torsion": 2.494191745839855,
+    "nonbonded": 11.068031835970862,
+    "potential": 31.509667062611598
+  },
+  "amber_minus_openmm_kcal_per_mol": {
+    "bond": -1.8385293287792592e-13,
+    "angle": -3.730349362740526e-14,
+    "torsion": 1.8355428288430176e-09,
+    "nonbonded": -0.0008210430383481793,
+    "potential": -0.00082104120303228
+  },
+  "tolerance_kcal_per_mol_per_atom": {
+    "bond": 1e-05,
+    "angle": 1e-05,
+    "torsion": 1e-05,
+    "nonbonded": 0.0001,
+    "potential": 0.0001
+  },
+  "energy_comparison_passed": true,
+  "lammps_vs_openmm_comparison_passed": true,
+  "wrapped_control": {
+    "bond_kcal_per_mol": 412288.2470476278,
+    "total_energy_finite": false
+  },
+  "scope": "Single-point energy check only; no AMBER force, dynamics, or percolating-network validation. Sander defaults retained beyond cut=10; no claim of identical reciprocal-space or dispersion settings."
+}

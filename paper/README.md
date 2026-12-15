@@ -19,12 +19,9 @@ author's request. No replacement figure is inserted.
 - `scripts/`: benchmark, collection, table-generation and packaging scripts.
 - `lammps2amber-preprint.zip`: manuscript and accompanying reproducibility package.
 
-The 112 MB network input and large converted files are not duplicated in this
-package. Their identifiers/hashes and the original workflow archive are
-recorded in `data/network_archive.json`. The public versioned archive is
-https://doi.org/10.5281/zenodo.24640469. Its compressed network member was
-downloaded selectively and decompressed; its SHA-256 matches the benchmark
-input exactly. Repeat that check with `python paper/scripts/check_network_archive.py`.
+The 112 MB network input and large converted files are not included in this
+package. Their hashes and the benchmark workflow are recorded, but the
+manuscript does not claim public availability of those large files.
 
 ## Numerical provenance and scope
 
@@ -135,11 +132,9 @@ Commit `68e9732` contains the tested software and benchmark materials.
 Upload `lammps2amber-preprint.zip` as the accompanying reproducibility material
 where the submission service supports it. It contains the software snapshot;
 the manuscript does not claim that this package already has a public DOI.
-If a separate repository deposit is required by the target venue, deposit the
-package and add its assigned identifier before completing that submission.
+A PyPI release is planned by the author and is not yet claimed as published.
 
 The related AMBER2LAMMPS DOI metadata was verified through Crossref. The
 GLYCAM06 citation metadata was checked against the publisher/Crossref record.
 The study uses the pinned CellulosePatina source commit recorded in the
-fixture provenance. No publication, upload, push or external message was
-performed as part of preparing these files.
+fixture provenance. The repository and manuscript have been pushed to the public GitHub repository.

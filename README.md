@@ -508,9 +508,6 @@ cite it if you use that system or its simulation protocol:
 > Controlled-Topology Study of Dry Poly(vinyl alcohol)–Glutaraldehyde.
 > Manuscript prepared for *Macromolecules*, 2026.
 
-The associated workflow and data archive is at
-[10.5281/zenodo.21535289](https://doi.org/10.5281/zenodo.21535289).
-
 ```bibtex
 @unpublished{Sridhar2026PVAGlutaraldehyde,
   author = {Sridhar, Arun Srikanth},

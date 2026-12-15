@@ -17,14 +17,13 @@
     "mutation_below_tolerance.json": "3c4dfccac86b9747ca77ea5b1f24b59fa92e1439b76dead41c6caf67198a24bb",
     "mutation_detected.json": "7c1684f095dd794d481d5d14e0e7023d1415d7b2029a49fc529e27f80ec58745",
     "network_timing.json": "f9479408910cc034a776b109f32b15543db2c3caa40dfb38f1a39609880d4aa3",
-    "mixture_energy.json": "7d714cb39f1c955661ffa103e376e58fcc792354ce42716aab840d64c1de7c03",
-    "network_archive.json": "4946f52b50f61c0b00d5cee6699eeb2371e9996e9cc22d93cc689eebff7a459d"
+    "mixture_energy.json": "7d714cb39f1c955661ffa103e376e58fcc792354ce42716aab840d64c1de7c03"
   },
   "conversion_stage_directory": "scratchpad/preprint_refresh_20261215/results",
   "validation_stage_directory": "scratchpad/preprint_refresh_20261215/checked",
   "note": "Source-file hashes identify the measured working-tree snapshot supplied in the accompanying reproducibility package.",
   "source_archive": "lammps2amber-source.tar.gz",
-  "source_archive_sha256": "5e36ebed26afcdf06c2718fc5d5cb5dc903f5a57a5b13febd4e076b14593b71f",
+  "source_archive_sha256": "008b69a5ee83d7050ea770c1a5a163787d7d99fc689137a5e3ee759647a374f1",
   "manuscript_author_statements": {
     "funding": "This work received no funding.",
     "competing_interests": "The author declares no competing financial interests.",

@@ -1,6 +1,6 @@
 # LAMMPS2AMBER preprint submission files
 
-**LAMMPS2AMBER: Converting LAMMPS Models to AMBER Files for OpenMM**
+**LAMMPS2AMBER: Converting LAMMPS Data Files to AMBER Topologies for OpenMM**
 
 The draft covers a molecular mixture, a finite-chain cellulose Iβ crystalline
 slab, and a periodically percolating poly(vinyl alcohol)–glutaraldehyde network.

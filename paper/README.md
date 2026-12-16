@@ -138,5 +138,5 @@ in this checkout; all match.
 
 The related AMBER2LAMMPS DOI metadata was verified through Crossref. The
 GLYCAM06 citation metadata was checked against the publisher/Crossref record.
-The study uses the pinned CellulosePatina source commit recorded in the
-fixture provenance. The repository and manuscript have been pushed to the public GitHub repository.
+The cellulose model uses the CelluloseForge crystallographic builder; exact
+input provenance is recorded with the fixture. The repository and manuscript have been pushed to the public GitHub repository.

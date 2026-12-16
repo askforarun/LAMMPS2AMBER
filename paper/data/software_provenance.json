@@ -23,7 +23,7 @@
   "validation_stage_directory": "scratchpad/preprint_refresh_20261215/checked",
   "note": "Source-file hashes identify the measured working-tree snapshot supplied in the accompanying reproducibility package.",
   "source_archive": "lammps2amber-source.tar.gz",
-  "source_archive_sha256": "2f69b5a4dde22bb7202c1d674582ddbac91e5e7023a1f7dcc5bc9f31b50985e7",
+  "source_archive_sha256": "9f89fc4867d6b405aa46986bb8e437a6537b22e40f4cb174860eb3735bf64831",
   "manuscript_author_statements": {
     "funding": "This work received no funding.",
     "competing_interests": "The author declares no competing financial interests.",

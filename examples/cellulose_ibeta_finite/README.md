@@ -9,9 +9,9 @@ periodic images. The graph has 18 components, each with 171 atoms and winding
 rank zero. The box is 35.7869 × 53.52 × 46.4391 Å, including a 12 Å gap along
 the chain direction and 30 Å vacuum normal to the slab.
 
-The fixture was generated using the GLYCAM exporter in
-[CellulosePatina commit 12c93f1](https://github.com/askforarun/cellulose-patina/commit/12c93f144303ea9ab3b52342256fb6ddcc91a4ff),
-AmberTools 25 and ParmEd 4.3.1. It is a constructed crystal geometry, without
+The crystalline model uses the [CelluloseForge builder](https://doi.org/10.26434/chemrxiv.15011884/v1).
+Its GLYCAM export used AmberTools 25 and ParmEd 4.3.1; the exact export source
+and commit are recorded in `provenance.json`. It is a constructed crystal geometry, without
 energy minimization or equilibration. The picture uses its actual coordinates;
 hydrogens are omitted for clarity.
 
@@ -115,7 +115,7 @@ make AmberTools 25 `tleap` available, then run:
 
 ```bash
 python examples/cellulose_ibeta_finite/generate.py \
-  --source /path/to/cellulose-patina --out scratchpad/cellulose_regenerated
+  --source /path/to/pinned-upstream-checkout --out scratchpad/cellulose_regenerated
 ```
 
 The output directory must be new. The upstream source is GPL-3.0-or-later;

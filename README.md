@@ -331,7 +331,7 @@ before evaluating it.
 This unmodified (110) slab has three layers, six chains per layer and eight
 glucose units per chain. Its 18 finite chains have winding rank zero. Run the
 [cellulose tutorial](examples/cellulose_ibeta_finite/README.md) to convert the
-original LAMMPS export from pinned CellulosePatina commit `12c93f1`, preserve
+supplied cellulose LAMMPS data file, preserve
 native GLYCAM scaling with `--one-four-scaling glycam`, and validate with
 `--special-bonds 'lj/coul 0 0 1' --no-lj-tail`.
 

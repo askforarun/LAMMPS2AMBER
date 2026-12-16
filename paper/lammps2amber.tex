@@ -64,9 +64,7 @@ Validation combines four kinds of checks:
 \end{enumerate}
 These are numerical acceptance criteria, not proofs of exact Hamiltonian identity. Finite parameter-comparison tolerances allow sufficiently small perturbations. The LAMMPS data file also does not encode all input-script settings. Mixing and special-bond choices must be supplied or are explicitly reported as assumptions; tail corrections must likewise match the intended source calculation.
 
-\subsection{Percolation and periodic force geometry}
-
-The percolation analysis follows bonded paths while accumulating integer periodic translations, following the periodic-graph approach of Livraghi et al.\cite{Livraghi2021} The winding rank is the number of independent cycle translations. A path winding along a diagonal can touch all three axes while still having rank one; rank three requires three independent translations. Edge translations are inferred from nearest-image geometry. This assumption requires care in small cells, particularly when several bonds connect different images of the same atom pair or when an edge lies at a half-cell ambiguity.
+\subsection{Periodic force geometry}
 
 For the tested OpenMM AMBER reader, the created bonded forces and nonbonded exceptions were nonperiodic by default. The validator enables periodic geometry separately for the harmonic bond, harmonic angle, and periodic torsion forces, and for the nonbonded exceptions. The exception setting controls the 1--4 pairs and is not changed by making the bonded forces periodic.
 

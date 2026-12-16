@@ -1,0 +1,47 @@
+INFO: Reading LAMMPS data file: /tmp/lammps2amber-328bj6al/snapshot.lammps
+INFO: Box dimensions (nm): 3.579 x 5.352 x 4.644
+INFO: Performing early validation...
+WARNING: Missing or empty optional sections: Impropers, Improper Coeffs
+INFO: Found 6 atom types
+INFO: Auto-generated atomtype names: {1: 'h1', 2: 'o1', 3: 'c1', 4: 'h2', 5: 'o2', 6: 'h3'}
+INFO: Found 3078 atoms, total charge: 1.598721e-14
+INFO: Using periodic dihedral function
+INFO: Found 3204 bonds, 5922 angles, 11232 dihedrals, 0 impropers
+INFO: Finding 1-4 pairs using bfs method...
+INFO: Found 9072 1-4 pairs
+INFO: Wrote /tmp/lammps2amber-328bj6al/forcefield.itp
+INFO: Wrote /tmp/lammps2amber-328bj6al/network.itp
+INFO: Wrote /tmp/lammps2amber-328bj6al/topol.top
+INFO: Wrote /tmp/lammps2amber-328bj6al/system.gro
+INFO: Conversion complete!
+{
+  "format_version": 1,
+  "snapshot": "system.data",
+  "snapshot_sha256": "4434497d4e6509a206034983a0fd187c14c07362f29dab23128fb81ad5d2488a",
+  "atoms": 3078,
+  "box_angstrom": [
+    35.7869,
+    53.52,
+    46.43910000000001
+  ],
+  "source_net_charge_e": 1.2989609388114332e-14,
+  "net_charge_tolerance_e": 1e-05,
+  "residue_blocks": [
+    [
+      171,
+      "CEL",
+      18
+    ]
+  ],
+  "elements": {},
+  "one_four_scaling": "glycam",
+  "assumed_lammps_settings": {
+    "mix": "arithmetic",
+    "special_bonds": "lj/coul 0 0 1"
+  },
+  "parmed_version": "4.3.1",
+  "files_sha256": {
+    "epoxy.prmtop": "d0694c28f89297c1454423e51242a71a752d9e125b286dd9ab967daf36f05ff1",
+    "epoxy.inpcrd": "72ba3ccb14503e42f230740fc6ea6675d7e1b6cc6a9e4b5ab6d1519ac1c0e7c9"
+  }
+}

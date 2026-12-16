@@ -1,0 +1,2 @@
+mutation_detected False 0.08800172344854218 ['LJ epsilon parameters differ from the snapshot', 'LJ sigma parameters differ from the snapshot', '1-4 parameters differ in 8208 active exceptions']
+mutation_below_tolerance True -0.051906051052355906 []

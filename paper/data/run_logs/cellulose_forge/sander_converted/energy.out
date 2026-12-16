@@ -1,0 +1,211 @@
+
+          -------------------------------------------------------
+          Amber 24 SANDER                              2024
+          -------------------------------------------------------
+
+| Run on 12/16/2026 at 09:02:14
+
+|   Executable path: /users/ass2009/miniconda3/envs/AmberTools25/bin/sander
+| Working directory: /mnt/scratch/users/ass2009/LAMMPS2AMBER/scratchpad/cellulose_forge_refresh/reference_sander_final/converted
+|          Hostname: node09.pri.dmog.alces.network
+
+  [-O]verwriting output
+
+File Assignments:
+|  MDIN: energy.in                                                             
+| MDOUT: energy.out                                                            
+|INPCRD: coordinates.inpcrd                                                    
+|  PARM: /mnt/scratch/users/ass2009/LAMMPS2AMBER/scratchpad/cellulose_forge_ref
+|RESTRT: restart.inpcrd                                                        
+|  REFC: refc                                                                  
+| MDVEL: mdvel                                                                 
+| MDFRC: mdfrc                                                                 
+|  MDEN: mden                                                                  
+| MDCRD: mdcrd                                                                 
+|MDINFO: mdinfo                                                                
+|  MTMD: mtmd                                                                  
+|INPDIP: inpdip                                                                
+|RSTDIP: rstdip                                                                
+|INPTRA: inptraj                                                               
+
+
+ Here is the input file:
+
+Single-point evaluation; no minimization steps                                 
+&cntrl imin=1, maxcyc=0, ntb=1, cut=10.0, ntc=1, ntf=1, /                      
+
+--------------------------------------------------------------------------------
+   1.  RESOURCE   USE: 
+--------------------------------------------------------------------------------
+
+| Flags:                                                                        
+ getting new box info from bottom of inpcrd
+|  INFO: Old style inpcrd file read
+
+| peek_ewald_inpcrd: Box info found
+|Largest sphere to fit in unit cell has radius =    17.893
+| New format PARM file being parsed.
+| Version =    1.000 Date = 12/16/26 Time = 08:53:11
+ NATOM  =    3078 NTYPES =       6 NBONH =    1476 MBONA  =    1728
+ NTHETH =    3348 MTHETA =    2574 NPHIH =    6102 MPHIA  =    5130
+ NHPARM =       0 NPARM  =       0 NNB   =   18486 NRES   =      18
+ NBONA  =    1728 NTHETA =    2574 NPHIA =    5130 NUMBND =       5
+ NUMANG =       9 NPTRA  =      19 NATYP =       1 NPHB   =       0
+ IFBOX  =       1 NMXRS  =     171 IFCAP =       0 NEXTRA =       0
+ NCOPY  =       0
+
+
+|     Memory Use     Allocated
+|     Real             1026567
+|     Hollerith           9254
+|     Integer           658915
+|     Max Pairs        1772928
+|     nblistReal         36936
+|     nblist Int        235787
+|       Total            18765 kbytes
+
+| Note: 1-4 EEL scale factors are being read from the topology file.
+
+| Note: 1-4 VDW scale factors are being read from the topology file.
+| Duplicated    0 dihedrals
+| Duplicated    0 dihedrals
+
+     BOX TYPE: RECTILINEAR
+
+--------------------------------------------------------------------------------
+   2.  CONTROL  DATA  FOR  THE  RUN
+--------------------------------------------------------------------------------
+
+                                                                                
+
+General flags:
+     imin    =       1, nmropt  =       0
+
+Nature and format of input:
+     ntx     =       1, irest   =       0, ntrx    =       1
+
+Nature and format of output:
+     ntxo    =       2, ntpr    =      50, ntrx    =       1, ntwr    =       1
+     iwrap   =       0, ntwx    =       0, ntwv    =       0, ntwe    =       0
+     ioutfm  =       1, ntwprt  =       0, idecomp =       0, rbornstat=      0
+
+Potential function:
+     ntf     =       1, ntb     =       1, igb     =       0, nsnb    =      25
+     ipol    =       0, gbsa    =       0, iesp    =       0
+     dielc   =   1.00000, cut     =  10.00000, intdiel =   1.00000
+
+Frozen or restrained atoms:
+     ibelly  =       0, ntr     =       0
+
+Energy minimization:
+     maxcyc  =       0, ncyc    =      10, ntmin   =       1
+     dx0     =   0.01000, drms    =   0.00010
+
+Ewald parameters:
+     verbose =       0, ew_type =       0, nbflag  =       1, use_pme =       1
+     vdwmeth =       1, eedmeth =       1, netfrc  =       0
+     Box X =   35.787   Box Y =   53.520   Box Z =   46.439
+     Alpha =   90.000   Beta  =   90.000   Gamma =   90.000
+     NFFT1 =   36       NFFT2 =   54       NFFT3 =   48
+     Cutoff=   10.000   Tol   =0.100E-04
+     Ewald Coefficient =  0.27511
+     Interpolation order =    4
+
+--------------------------------------------------------------------------------
+   3.  ATOMIC COORDINATES AND VELOCITIES
+--------------------------------------------------------------------------------
+
+                                                                                
+ begin time read from input coords =     0.000 ps
+
+ Number of triangulated 3-point waters found:        0
+
+     Sum of charges from parm topology file =   0.00000000
+     Forcing neutrality...
+
+--------------------------------------------------------------------------------
+   4.  RESULTS
+--------------------------------------------------------------------------------
+
+ ---------------------------------------------------
+ APPROXIMATING switch and d/dx switch using CUBIC SPLINE INTERPOLATION
+ using   5000.0 points per unit in tabled values
+ TESTING RELATIVE ERROR over r ranging from 0.0 to cutoff
+| CHECK switch(x): max rel err =   0.2738E-14   at   2.422500
+| CHECK d/dx switch(x): max rel err =   0.8314E-11   at   2.736960
+ ---------------------------------------------------
+| Local SIZE OF NONBOND LIST =     887176
+| TOTAL SIZE OF NONBOND LIST =     887176
+
+
+   NSTEP       ENERGY          RMS            GMAX         NAME    NUMBER
+      1       2.0346E+04     3.5291E+01     1.0655E+02     C1       2910
+
+ BOND    =     4762.8904  ANGLE   =      771.5321  DIHED      =     1086.6810
+ VDWAALS =    -1982.4070  EEL     =   -15218.5833  HBOND      =        0.0000
+ 1-4 VDW =     1642.6283  1-4 EEL =    29283.6899  RESTRAINT  =        0.0000
+
+
+  Maximum number of minimization cycles reached.
+
+
+                    FINAL RESULTS
+
+
+
+   NSTEP       ENERGY          RMS            GMAX         NAME    NUMBER
+      1       2.0346E+04     3.5291E+01     1.0655E+02     C1       2910
+
+ BOND    =     4762.8904  ANGLE   =      771.5321  DIHED      =     1086.6810
+ VDWAALS =    -1982.4070  EEL     =   -15218.5833  HBOND      =        0.0000
+ 1-4 VDW =     1642.6283  1-4 EEL =    29283.6899  RESTRAINT  =        0.0000
+
+--------------------------------------------------------------------------------
+   5.  TIMINGS
+--------------------------------------------------------------------------------
+
+|    Read coords time           0.00 ( 3.72% of Total)
+|    Fast Water setup           0.00 ( 0.01% of Total)
+|                Build the list             0.01 (75.40% of List )
+|                Other                      0.00 (24.60% of List )
+|             List time                  0.02 (34.22% of Nonbo)
+|                   Short_ene time             0.03 (99.34% of Direc)
+|                   Other                      0.00 ( 0.66% of Direc)
+|                Direct Ewald time          0.03 (74.63% of Ewald)
+|                Adjust Ewald time          0.00 ( 1.69% of Ewald)
+|                Self Ewald time            0.00 ( 0.03% of Ewald)
+|                   Fill Bspline coeffs        0.00 ( 5.16% of Recip)
+|                   Fill charge grid           0.00 ( 6.92% of Recip)
+|                   Scalar sum                 0.00 (19.33% of Recip)
+|                   Grad sum                   0.00 ( 8.06% of Recip)
+|                   FFT time                   0.01 (60.46% of Recip)
+|                   Other                      0.00 ( 0.07% of Recip)
+|                Recip Ewald time           0.01 (22.89% of Ewald)
+|                Virial junk                0.00 ( 0.04% of Ewald)
+|                Other                      0.00 ( 0.73% of Ewald)
+|             Ewald time                 0.04 (65.78% of Nonbo)
+|          Nonbond force              0.06 (96.29% of Force)
+|          Bond/Angle/Dihedral        0.00 ( 3.70% of Force)
+|          Other                      0.00 ( 0.02% of Force)
+|       Force time                 0.06 (100.0% of Runmd)
+|    Runmd Time                 0.06 (58.76% of Total)
+|    Other                      0.04 (37.52% of Total)
+| Total time                 0.10 (99.73% of ALL  )
+
+| Number of list builds   :          1
+
+| Highest rstack allocated:     296740
+| Highest istack allocated:       3078
+|           Job began  at 09:02:14.927  on 12/16/2026
+|           Setup done at 09:02:14.965  on 12/16/2026
+|           Run   done at 09:02:15.030  on 12/16/2026
+|     wallclock() was called      88 times
+
+|3D-RISM memory allocation summary
+|Type          Maximum        Current   
+|Integer       0.00000 GB     0.00000 GB
+|Real          0.00000 GB     0.00000 GB
+|Logical       0.00000 GB     0.00000 GB
+|Character     0.00000 GB     0.00000 GB
+|---------------------------------------
+|Total         0.00000 GB     0.00000 GB

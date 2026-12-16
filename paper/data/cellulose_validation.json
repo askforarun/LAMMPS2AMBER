@@ -1,11 +1,13 @@
 {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "fixture": "examples/cellulose_ibeta_finite/system.data",
-  "source_commit": "12c93f144303ea9ab3b52342256fb6ddcc91a4ff",
+  "source_repository": "https://github.com/askforarun/cellulose-forge",
+  "source_version": "1.2.0",
+  "source_commit": "652ff761f08a0f8a715d0ae360f65eaad3c964df",
   "lammps_openmm": {
     "format_version": 1,
     "snapshot": "system.data",
-    "snapshot_sha256": "bb3355c3f6b6c5a47887c3161410429262bc56888822c352a7140e676a917090",
+    "snapshot_sha256": "4434497d4e6509a206034983a0fd187c14c07362f29dab23128fb81ad5d2488a",
     "atoms": 3078,
     "box_angstrom": [
       35.7869,
@@ -29,7 +31,7 @@
     },
     "parmed_version": "4.3.1",
     "files_sha256": {
-      "epoxy.prmtop": "9df02ebc0c1e164358eae9e4ea7ce1c07a30a8236cbd9b04a8806c3197fd053e",
+      "epoxy.prmtop": "d0694c28f89297c1454423e51242a71a752d9e125b286dd9ab967daf36f05ff1",
       "epoxy.inpcrd": "72ba3ccb14503e42f230740fc6ea6675d7e1b6cc6a9e4b5ab6d1519ac1c0e7c9"
     },
     "cutoff_angstrom": 10.0,
@@ -49,25 +51,25 @@
     "openmm_minus_source_net_charge_e": -6.994405055138486e-15,
     "lammps_version": "22 Jul 2025 - Update 4",
     "openmm_kcal_per_mol": {
-      "bond": 4762.89039977452,
-      "angle": 771.5320807081894,
-      "torsion": 1086.681036899102,
-      "nonbonded": 13772.510049286277,
-      "potential": 20393.61356666809
+      "bond": 4762.890399774519,
+      "angle": 771.5320807081896,
+      "torsion": 1086.6810368991025,
+      "nonbonded": 13772.510049286273,
+      "potential": 20393.613566668082
     },
     "lammps_kcal_per_mol": {
       "bond": 4762.89039977459,
       "angle": 771.531972729781,
-      "torsion": 1086.6810368991,
-      "nonbonded": 13772.56577587211,
-      "potential": 20393.6691852756
+      "torsion": 1086.68103689911,
+      "nonbonded": 13772.565775871004,
+      "potential": 20393.6691852745
     },
     "openmm_minus_lammps_kcal_per_mol": {
-      "bond": -7.003109203651547e-11,
-      "angle": 0.00010797840832310612,
-      "torsion": 2.0463630789890885e-12,
-      "nonbonded": -0.05572658583332668,
-      "potential": -0.05561860751186032
+      "bond": -7.09405867382884e-11,
+      "angle": 0.0001079784085504798,
+      "torsion": -7.503331289626658e-12,
+      "nonbonded": -0.0557265847310191,
+      "potential": -0.0556186064168287
     },
     "tolerance_kcal_per_mol_per_atom": {
       "bond": 1e-05,
@@ -90,8 +92,8 @@
         "openmm": 11232
       }
     },
-    "max_abs_force_error_kcal_per_mol_angstrom": 0.0013457548424042898,
-    "rms_force_error_kcal_per_mol_angstrom": 0.00026464591408147575,
+    "max_abs_force_error_kcal_per_mol_angstrom": 0.0013457548274047326,
+    "rms_force_error_kcal_per_mol_angstrom": 0.00026464591416206553,
     "force_tolerance_kcal_per_mol_angstrom": 0.05,
     "failures": [],
     "comparison_passed": true
@@ -105,22 +107,22 @@
     "cutoff_angstrom": 10,
     "scope": "Converted versus reference topology in the same engine; not a cross-engine comparison",
     "reference_kcal_per_mol": {
-      "bond": 4762.890399774519,
-      "angle": 771.5319755518049,
-      "torsion": 1086.681036899102,
-      "nonbonded": 13772.510031051586,
-      "potential": 20393.61344327701
+      "bond": 4762.890399774518,
+      "angle": 771.5319755518046,
+      "torsion": 1086.6810368991025,
+      "nonbonded": 13772.510031051583,
+      "potential": 20393.613443277005
     },
     "converted_kcal_per_mol": {
-      "bond": 4762.890399774519,
-      "angle": 771.5320807081893,
-      "torsion": 1086.681036899102,
-      "nonbonded": 13772.510031051586,
-      "potential": 20393.613548433397
+      "bond": 4762.890399774518,
+      "angle": 771.5320807081896,
+      "torsion": 1086.6810368991025,
+      "nonbonded": 13772.510031051583,
+      "potential": 20393.613548433394
     },
     "converted_minus_reference_kcal_per_mol": {
       "bond": 0.0,
-      "angle": 0.00010515638439301256,
+      "angle": 0.00010515638496144675,
       "torsion": 0.0,
       "nonbonded": 0.0,
       "potential": 0.00010515638859942555
@@ -136,32 +138,32 @@
   },
   "amber_independent_reference": {
     "engine": "sander",
-    "version": "AmberTools sander Python API (installed version)",
+    "version": "Amber 24 SANDER                              2024; energies summed from 4-decimal output",
     "atoms": 3078,
     "geometry": "Identical intact chains, using source image flags, for both topologies",
     "lj_tail_correction": true,
     "cutoff_angstrom": 10,
     "scope": "Converted versus reference topology in the same engine; not a cross-engine comparison",
     "reference_kcal_per_mol": {
-      "bond": 4762.890399774583,
-      "angle": 771.5319755518046,
-      "torsion": 1086.68103689911,
-      "nonbonded": 13725.327837896368,
-      "potential": 20346.431250121866
+      "bond": 4762.8904,
+      "angle": 771.532,
+      "torsion": 1086.681,
+      "nonbonded": 13725.3279,
+      "potential": 20346.4313
     },
     "converted_kcal_per_mol": {
-      "bond": 4762.890399774583,
-      "angle": 771.5320807081872,
-      "torsion": 1086.68103689911,
-      "nonbonded": 13725.327837896368,
-      "potential": 20346.43135527825
+      "bond": 4762.8904,
+      "angle": 771.5321,
+      "torsion": 1086.681,
+      "nonbonded": 13725.3279,
+      "potential": 20346.4314
     },
     "converted_minus_reference_kcal_per_mol": {
       "bond": 0.0,
-      "angle": 0.00010515638257402316,
+      "angle": 9.999999997489795e-05,
       "torsion": 0.0,
       "nonbonded": 0.0,
-      "potential": 0.00010515638496144675
+      "potential": 0.00010000000111176632
     },
     "tolerance_kcal_per_mol": {
       "bond": 0.030780000000000002,
@@ -170,8 +172,38 @@
       "nonbonded": 0.3078,
       "potential": 0.3078
     },
+    "comparison_passed": true,
+    "printed_component_resolution_kcal_per_mol": 0.0001,
+    "total_difference_rounding_bound_kcal_per_mol": 0.0007,
+    "note": "Total sums seven printed terms; agreement below the rounding bound is unresolved. Raw inputs and logs are retained beside this JSON."
+  },
+  "preparation_equivalence": {
+    "source_sha256": "9962ea0d8eb688f6b9869dce3059b616dbbcf086cae355c0c53aeb3991555d6d",
+    "prepared_sha256": "4434497d4e6509a206034983a0fd187c14c07362f29dab23128fb81ad5d2488a",
+    "native_kcal_per_mol": {
+      "bond": 4762.89039977459,
+      "angle": 771.531972729781,
+      "torsion": 1086.68103689911,
+      "lj": -292.0859213248,
+      "coulomb": 40914.5198695024,
+      "reciprocal": -26849.8681723066,
+      "potential": 20393.6691852745
+    },
+    "prepared_minus_native_kcal_per_mol": {
+      "bond": 0.0,
+      "angle": 0.0,
+      "torsion": 0.0,
+      "lj": 0.0,
+      "coulomb": 0.0,
+      "reciprocal": 0.0,
+      "potential": 0.0
+    },
+    "max_abs_force_difference_kcal_per_mol_angstrom": 0.0,
+    "energy_tolerance_kcal_per_mol": 1e-08,
+    "force_tolerance_kcal_per_mol_angstrom": 1e-08,
     "comparison_passed": true
   },
-  "native_amber_version": "AmberTools 25",
-  "scope": "Single-point term/energy/force LAMMPS-OpenMM check, plus two separate within-engine comparisons against independent upstream AMBER topology; no dynamics or NPT validation."
+  "native_amber_version": "Amber 24 SANDER (banner), supplied in the AmberTools 25 environment",
+  "scope": "Single-point LAMMPS-OpenMM term/energy/force check, raw Forge-to-Fourier equivalence, and separate within-engine independent reference comparisons; native sander uses four-decimal output, not the Python API; no dynamics or NPT validation.",
+  "runtime_note": "AmberTools sander Python API segfaulted on regenerated reference topology; native sander executable completed successfully. No result from the failed API runs is used."
 }

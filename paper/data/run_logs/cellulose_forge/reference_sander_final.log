@@ -1,0 +1,41 @@
+{
+  "engine": "sander",
+  "version": "Amber 24 SANDER                              2024; energies summed from 4-decimal output",
+  "atoms": 3078,
+  "geometry": "Identical intact chains, using source image flags, for both topologies",
+  "lj_tail_correction": true,
+  "cutoff_angstrom": 10,
+  "scope": "Converted versus reference topology in the same engine; not a cross-engine comparison",
+  "reference_kcal_per_mol": {
+    "bond": 4762.8904,
+    "angle": 771.532,
+    "torsion": 1086.681,
+    "nonbonded": 13725.3279,
+    "potential": 20346.4313
+  },
+  "converted_kcal_per_mol": {
+    "bond": 4762.8904,
+    "angle": 771.5321,
+    "torsion": 1086.681,
+    "nonbonded": 13725.3279,
+    "potential": 20346.4314
+  },
+  "converted_minus_reference_kcal_per_mol": {
+    "bond": 0.0,
+    "angle": 9.999999997489795e-05,
+    "torsion": 0.0,
+    "nonbonded": 0.0,
+    "potential": 0.00010000000111176632
+  },
+  "tolerance_kcal_per_mol": {
+    "bond": 0.030780000000000002,
+    "angle": 0.030780000000000002,
+    "torsion": 0.030780000000000002,
+    "nonbonded": 0.3078,
+    "potential": 0.3078
+  },
+  "comparison_passed": true,
+  "printed_component_resolution_kcal_per_mol": 0.0001,
+  "total_difference_rounding_bound_kcal_per_mol": 0.0007,
+  "note": "Total sums seven printed terms; agreement below the rounding bound is unresolved. Raw inputs and logs are retained beside this JSON."
+}

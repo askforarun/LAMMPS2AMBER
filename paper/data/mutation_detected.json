@@ -1,7 +1,7 @@
 {
   "format_version": 1,
   "snapshot": "system.data",
-  "snapshot_sha256": "bb3355c3f6b6c5a47887c3161410429262bc56888822c352a7140e676a917090",
+  "snapshot_sha256": "4434497d4e6509a206034983a0fd187c14c07362f29dab23128fb81ad5d2488a",
   "atoms": 3078,
   "box_angstrom": [
     35.7869,
@@ -25,7 +25,7 @@
   },
   "parmed_version": "4.3.1",
   "files_sha256": {
-    "epoxy.prmtop": "cfb223c9bf771b356da6152eb11ce337046025511ce2e409215f90f87e2e00d9",
+    "epoxy.prmtop": "8cbc02781b87281186240eac18bd6199e0a07b6512638644550a36cc62ea5db2",
     "epoxy.inpcrd": "72ba3ccb14503e42f230740fc6ea6675d7e1b6cc6a9e4b5ab6d1519ac1c0e7c9"
   },
   "cutoff_angstrom": 10.0,
@@ -45,25 +45,25 @@
   "openmm_minus_source_net_charge_e": -6.994405055138486e-15,
   "lammps_version": "22 Jul 2025 - Update 4",
   "openmm_kcal_per_mol": {
-    "bond": 4762.89039977452,
-    "angle": 771.5320807081894,
-    "torsion": 1086.681036899102,
-    "nonbonded": 13772.653777594434,
-    "potential": 20393.757294976247
+    "bond": 4762.890399774519,
+    "angle": 771.5320807081896,
+    "torsion": 1086.6810368991025,
+    "nonbonded": 13772.653777594453,
+    "potential": 20393.757294976265
   },
   "lammps_kcal_per_mol": {
     "bond": 4762.89039977459,
     "angle": 771.531972729781,
-    "torsion": 1086.6810368991,
-    "nonbonded": 13772.56577587211,
-    "potential": 20393.6691852756
+    "torsion": 1086.68103689911,
+    "nonbonded": 13772.565775871004,
+    "potential": 20393.6691852745
   },
   "openmm_minus_lammps_kcal_per_mol": {
-    "bond": -7.003109203651547e-11,
-    "angle": 0.00010797840832310612,
-    "torsion": 2.0463630789890885e-12,
-    "nonbonded": 0.08800172232440673,
-    "potential": 0.08810970064587309
+    "bond": -7.09405867382884e-11,
+    "angle": 0.0001079784085504798,
+    "torsion": -7.503331289626658e-12,
+    "nonbonded": 0.08800172344854218,
+    "potential": 0.08810970176637056
   },
   "tolerance_kcal_per_mol_per_atom": {
     "bond": 1e-05,
@@ -86,8 +86,8 @@
       "openmm": 11232
     }
   },
-  "max_abs_force_error_kcal_per_mol_angstrom": 0.0015172559055258716,
-  "rms_force_error_kcal_per_mol_angstrom": 0.00029512269439890457,
+  "max_abs_force_error_kcal_per_mol_angstrom": 0.0015172559105245398,
+  "rms_force_error_kcal_per_mol_angstrom": 0.00029512269520145054,
   "force_tolerance_kcal_per_mol_angstrom": 0.05,
   "failures": [
     "LJ epsilon parameters differ from the snapshot",

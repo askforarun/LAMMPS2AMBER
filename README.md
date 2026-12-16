@@ -322,7 +322,7 @@ before evaluating it.
 | --- | ---: | --- | --- |
 | **Poly(vinyl alcohol) crosslinked with glutaraldehyde** | 347,550 | `150:PVA:2100`, `31:GLU:1050` | Polymer strands joined by covalent crosslinks into a single network containing every atom, with independent periodic winding along X, Y, and Z. |
 | Synthetic binary mixture | 16 | `4:ALK:3`, `4:ETH:1` | Three copies of one species, a second species, mixed nonbonded interactions, and one molecule crossing the box boundary. This is a portable fixture with illustrative parameters. |
-| **Finite-chain cellulose Iβ crystal slab** | 3,078 | `171:CEL:18` | Eighteen capped chains, native GLYCAM 1–4 scaling, explicit PairIJ coefficients, and an independent AMBER reference. |
+| **Finite-chain cellulose Iβ crystal slab** | 3,078 | `171:CEL:18` | Eighteen capped chains built directly with CelluloseForge, native GLYCAM 1–4 scaling, and an independent AMBER reference. |
 
 ### Finite-chain cellulose Iβ crystal slab
 
@@ -331,14 +331,17 @@ before evaluating it.
 This unmodified (110) slab has three layers, six chains per layer and eight
 glucose units per chain. Its 18 finite chains have winding rank zero. Run the
 [cellulose tutorial](examples/cellulose_ibeta_finite/README.md) to convert the
-supplied cellulose LAMMPS data file, preserve
+supplied cellulose LAMMPS data file (prepared from CelluloseForge 1.2.0
+commit `652ff761` with equivalent Fourier torsions), preserve
 native GLYCAM scaling with `--one-four-scaling glycam`, and validate with
 `--special-bonds 'lj/coul 0 0 1' --no-lj-tail`.
 
 The total OpenMM-minus-LAMMPS energy difference is **−0.05561861 kcal/mol**,
 and the maximum force-component difference is **0.00134575 kcal/mol/Å**.
-Within both OpenMM and AMBER `sander`, the converted topology differs from the
-independently generated GLYCAM AMBER reference by **+0.00010516 kcal/mol**.
+Within OpenMM, the converted topology differs from the independent Forge
+GLYCAM AMBER reference by **+0.00010516 kcal/mol**. Native AMBER `sander` gives
+**+0.0001 kcal/mol** from its printed components (rounding bound **0.0007 kcal/mol**).
+The raw Forge and prepared Fourier inputs give identical LAMMPS energies and forces.
 The [recorded results](docs/validation/cellulose_ibeta.json) distinguish these
 comparisons and their settings. These checks cover a finite-chain crystal
 slab, not a covalently percolating crystal.

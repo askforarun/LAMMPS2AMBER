@@ -12,10 +12,10 @@
   },
   "data_files_sha256": {
     "network_checks.json": "fcaae75a1da085976aa62a1cd1d9c07ad010fbd2dfea429a886edd1f0541e7e8",
-    "cellulose_validation.json": "3b3e55e882326e1dc0ef9f23e7397b7c8a863d66d83f94685a5400dad8c0c901",
+    "cellulose_validation.json": "00a1dc82ecbc16dc21971a9d8f083de1897fc8c9f1b3b748cd0f42de6f61f2e5",
     "network_energy.json": "c68d5d84fb4320c9ef15b05e3671b99591f915d5493ced9f40b030e5a88d3429",
-    "mutation_below_tolerance.json": "3c4dfccac86b9747ca77ea5b1f24b59fa92e1439b76dead41c6caf67198a24bb",
-    "mutation_detected.json": "7c1684f095dd794d481d5d14e0e7023d1415d7b2029a49fc529e27f80ec58745",
+    "mutation_below_tolerance.json": "ca79b4df766703b6d09b967b89658982f907dbfae4e065763ef350e526e28ccb",
+    "mutation_detected.json": "080c3b0c09def51237e705adb145c93a865136ed30fa7e32c77a14c752c3ef82",
     "network_timing.json": "f9479408910cc034a776b109f32b15543db2c3caa40dfb38f1a39609880d4aa3",
     "mixture_energy.json": "7d714cb39f1c955661ffa103e376e58fcc792354ce42716aab840d64c1de7c03"
   },
@@ -23,10 +23,19 @@
   "validation_stage_directory": "scratchpad/preprint_refresh_20261215/checked",
   "note": "Source-file hashes identify the measured working-tree snapshot supplied in the accompanying reproducibility package.",
   "source_archive": "lammps2amber-source.tar.gz",
-  "source_archive_sha256": "9f89fc4867d6b405aa46986bb8e437a6537b22e40f4cb174860eb3735bf64831",
+  "source_archive_sha256": "26bec9a48ebc7be298a2f42c4084ea1630c6b87acc6e49868993591ddfbf8633",
   "manuscript_author_statements": {
     "funding": "This work received no funding.",
     "competing_interests": "The author declares no competing financial interests.",
     "confirmed_by_author_on": "2026-12-15"
+  },
+  "cellulose_fixture": {
+    "source_repository": "https://github.com/askforarun/cellulose-forge",
+    "source_commit": "652ff761f08a0f8a715d0ae360f65eaad3c964df",
+    "source_version": "1.2.0",
+    "provenance_sha256": "f01e01e3b8465fd4d33658b22467a28aa7374fd805e66b171a0bda5720de5247",
+    "results_directory": "scratchpad/cellulose_forge_refresh",
+    "test_suite": "49 passed",
+    "converter_implementation": "unchanged from the network benchmark and published PyPI 0.1.1"
   }
 }

@@ -1,7 +1,7 @@
 {
   "format_version": 1,
   "snapshot": "system.data",
-  "snapshot_sha256": "bb3355c3f6b6c5a47887c3161410429262bc56888822c352a7140e676a917090",
+  "snapshot_sha256": "4434497d4e6509a206034983a0fd187c14c07362f29dab23128fb81ad5d2488a",
   "atoms": 3078,
   "box_angstrom": [
     35.7869,
@@ -25,7 +25,7 @@
   },
   "parmed_version": "4.3.1",
   "files_sha256": {
-    "epoxy.prmtop": "925e4b02df6164ee49825c02fd3f7e4c4d260ab5e0361d1247f804c2b8cf471a",
+    "epoxy.prmtop": "4c8991afa9c7bfb68b0e91d5d1aba86a945c8a1f14f83e6195499aa1d6d1c373",
     "epoxy.inpcrd": "72ba3ccb14503e42f230740fc6ea6675d7e1b6cc6a9e4b5ab6d1519ac1c0e7c9"
   },
   "cutoff_angstrom": 10.0,
@@ -45,25 +45,25 @@
   "openmm_minus_source_net_charge_e": -6.994405055138486e-15,
   "lammps_version": "22 Jul 2025 - Update 4",
   "openmm_kcal_per_mol": {
-    "bond": 4762.89039977452,
-    "angle": 771.5320807081894,
-    "torsion": 1086.681036899102,
-    "nonbonded": 13772.513869819955,
+    "bond": 4762.890399774519,
+    "angle": 771.5320807081896,
+    "torsion": 1086.6810368991025,
+    "nonbonded": 13772.513869819952,
     "potential": 20393.617387201764
   },
   "lammps_kcal_per_mol": {
     "bond": 4762.89039977459,
     "angle": 771.531972729781,
-    "torsion": 1086.6810368991,
-    "nonbonded": 13772.56577587211,
-    "potential": 20393.6691852756
+    "torsion": 1086.68103689911,
+    "nonbonded": 13772.565775871004,
+    "potential": 20393.6691852745
   },
   "openmm_minus_lammps_kcal_per_mol": {
-    "bond": -7.003109203651547e-11,
-    "angle": 0.00010797840832310612,
-    "torsion": 2.0463630789890885e-12,
-    "nonbonded": -0.051906052154663485,
-    "potential": -0.0517980738368351
+    "bond": -7.09405867382884e-11,
+    "angle": 0.0001079784085504798,
+    "torsion": -7.503331289626658e-12,
+    "nonbonded": -0.051906051052355906,
+    "potential": -0.05179807273452752
   },
   "tolerance_kcal_per_mol_per_atom": {
     "bond": 1e-05,
@@ -86,8 +86,8 @@
       "openmm": 11232
     }
   },
-  "max_abs_force_error_kcal_per_mol_angstrom": 0.0013435885532331326,
-  "rms_force_error_kcal_per_mol_angstrom": 0.0002647863608025238,
+  "max_abs_force_error_kcal_per_mol_angstrom": 0.0013435885382335755,
+  "rms_force_error_kcal_per_mol_angstrom": 0.00026478636090763855,
   "force_tolerance_kcal_per_mol_angstrom": 0.05,
   "failures": [],
   "comparison_passed": true

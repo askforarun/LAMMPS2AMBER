@@ -1,0 +1,26 @@
+{
+  "source_sha256": "9962ea0d8eb688f6b9869dce3059b616dbbcf086cae355c0c53aeb3991555d6d",
+  "prepared_sha256": "4434497d4e6509a206034983a0fd187c14c07362f29dab23128fb81ad5d2488a",
+  "native_kcal_per_mol": {
+    "bond": 4762.89039977459,
+    "angle": 771.531972729781,
+    "torsion": 1086.68103689911,
+    "lj": -292.0859213248,
+    "coulomb": 40914.5198695024,
+    "reciprocal": -26849.8681723066,
+    "potential": 20393.6691852745
+  },
+  "prepared_minus_native_kcal_per_mol": {
+    "bond": 0.0,
+    "angle": 0.0,
+    "torsion": 0.0,
+    "lj": 0.0,
+    "coulomb": 0.0,
+    "reciprocal": 0.0,
+    "potential": 0.0
+  },
+  "max_abs_force_difference_kcal_per_mol_angstrom": 0.0,
+  "energy_tolerance_kcal_per_mol": 1e-08,
+  "force_tolerance_kcal_per_mol_angstrom": 1e-08,
+  "comparison_passed": true
+}

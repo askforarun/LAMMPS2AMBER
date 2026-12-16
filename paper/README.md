@@ -32,16 +32,19 @@ was corrected to ignore sigma only when both source and readback epsilon are
 zero, and a real-engine regression test was added. The corrected validator and
 periodic-settings experiment were rerun in a new 16 GiB allocation using the
 same converted bundle. Conversion and validation timing logs therefore come
-from separate successful processes. There are 47 passing tests after this fix.
+from separate successful processes. The converter implementation is unchanged by the cellulose fixture regeneration;
+the expanded fixture and native-sander checks bring the suite to 49 tests.
 
 `software_provenance.json` records exact implementation-file hashes. The source
-snapshot is more precise provenance than the package version alone: this
-working-tree implementation includes changes beyond the existing committed
-revision. The regenerated reports and tables must remain hash-matched.
+snapshot identifies the exact code, test and fixture combination; the package
+version alone does not identify the regenerated example files. The regenerated reports and tables must remain hash-matched.
 
 The cellulose reference comparisons are separate within-engine comparisons:
-OpenMM uses the specified no-tail model, while the optional native `sander`
-check uses its PME defaults including its dispersion correction. They do not
+OpenMM uses the specified no-tail model, while the native `sander` executable
+check uses its PME defaults including its dispersion correction. Native
+components are printed to four decimals, giving a 0.0007 kcal/mol bound for
+the difference between summed totals. The Python API crashed on the regenerated
+reference; no result from those failed runs is used. They do not
 establish equality of absolute totals across those different settings.
 
 The paper reports single-point validation and numerical sensitivity. It does
@@ -88,8 +91,8 @@ traceability and is not used as a successful result.
 The small mixture uses the repository's README commands with new output paths;
 copy its `energy_report.json` to `data/mixture_energy.json`. The cellulose record
 is copied from `docs/validation/cellulose_ibeta.json` to
-`data/cellulose_validation.json`. The two mutation records come from the saved
-independent verifier's checksum-updated prmtop probes. Their scope and the
+`data/cellulose_validation.json`. The two mutation records were rerun against the regenerated Forge input using
+checksum-updated prmtop probes; raw logs accompany the reports. Their scope and the
 below-tolerance acceptance are stated explicitly in the text.
 
 ## Build and inspect the manuscript
@@ -127,7 +130,10 @@ been added without author confirmation. Editorial reminders have been removed
 from the manuscript; the author should review and approve the submission files.
 
 The public software repository is https://github.com/askforarun/LAMMPS2AMBER.
-Commit `68e9732` contains the tested software and benchmark materials.
+The converter implementation matches PyPI 0.1.1; the current cellulose fixture
+was regenerated directly with CelluloseForge 1.2.0, commit
+`652ff761f08a0f8a715d0ae360f65eaad3c964df`. Raw Forge exports, the explicit
+CHARMM-to-Fourier preparation and its zero-difference LAMMPS check are included.
 
 Upload `lammps2amber-preprint.zip` as the accompanying reproducibility material
 where the submission service supports it. It contains the software snapshot;

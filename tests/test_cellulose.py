@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 
 import numpy as np
 import parmed
@@ -67,7 +68,8 @@ def test_glycam_cli_records_convention(tmp_path):
 
 def test_cellulose_provenance_and_finite_connectivity():
     provenance = json.loads((CELLULOSE.parent / "provenance.json").read_text())
-    assert provenance["commit"] == "12c93f144303ea9ab3b52342256fb6ddcc91a4ff"
+    assert provenance["repository"] == "https://github.com/askforarun/cellulose-forge"
+    assert provenance["commit"] == "652ff761f08a0f8a715d0ae360f65eaad3c964df"
     assert sha256(CELLULOSE.read_bytes()).hexdigest() == provenance["files_sha256"]["system.data"]
     data = read_lammps_data(str(CELLULOSE))
     components = analyze_percolation(data.atom_data, data.bond_list, data.neighbors,
@@ -75,6 +77,20 @@ def test_cellulose_provenance_and_finite_connectivity():
     assert len(components) == 18
     assert {c["n_atoms"] for c in components.values()} == {171}
     assert {c["percolation_dim"] for c in components.values()} == {0}
+
+
+def test_forge_preparation_preserves_terms_and_rejects_weighted_torsions():
+    from importlib.util import module_from_spec, spec_from_file_location
+    spec = spec_from_file_location("cellulose_generate", CELLULOSE.parent / "generate.py")
+    generator = module_from_spec(spec)
+    spec.loader.exec_module(generator)
+    raw = (CELLULOSE.parent / "forge_native/system.data").read_text()
+    prepared, count = generator.fourier_snapshot(raw)
+    assert prepared == CELLULOSE.read_text()
+    assert count == 19
+    # Nonzero CHARMM weights carry extra 1-4 interactions and cannot be dropped.
+    with pytest.raises(ValueError, match="Nonzero CHARMM"):
+        generator.fourier_snapshot("Dihedral Coeffs\n\n1 1.08 1 0 0.5\n")
 
 
 def test_cellulose_native_scaling_and_reference_parameters(tmp_path):
@@ -119,6 +135,20 @@ def test_cellulose_engines_and_independent_reference(engines, tmp_path):
     expected, _ = reference.openmm_energy(CELLULOSE.parent / "reference.prmtop", xyz, coordinates.box)
     found, _ = reference.openmm_energy(bundle / "epoxy.prmtop", xyz, coordinates.box)
     assert all(abs(expected[k] - found[k]) < .002 for k in expected)
+
+
+def test_cellulose_reference_in_native_sander(engines, tmp_path):
+    if shutil.which("sander") is None:
+        pytest.skip("needs native AmberTools sander executable")
+    bundle = tmp_path / "amber"
+    convert(CELLULOSE, bundle, [(171, "CEL", 18)], one_four_scaling="glycam")
+    report = tmp_path / "reference.json"
+    subprocess.run([sys.executable, str(CELLULOSE.parent / "check_reference.py"),
+                    "--amber", str(bundle), "--engine", "sander", "--out", str(report)], check=True)
+    result = json.loads(report.read_text())
+    assert result["comparison_passed"]
+    assert result["total_difference_rounding_bound_kcal_per_mol"] == 7e-4
+    assert abs(result["converted_minus_reference_kcal_per_mol"]["potential"]) < .002
 
 
 @pytest.mark.parametrize("flag, factor", [("LENNARD_JONES_ACOEF", 10),

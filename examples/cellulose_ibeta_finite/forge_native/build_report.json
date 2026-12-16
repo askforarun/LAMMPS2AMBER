@@ -1,0 +1,155 @@
+{
+  "allomorph": "I-beta",
+  "amber_validation": {
+    "atom_count": 3078,
+    "box": [
+      35.7868779,
+      53.52,
+      46.4390894,
+      90.0,
+      90.0,
+      90.0
+    ],
+    "chain_count": 18,
+    "coordinates": "structure.inpcrd",
+    "parmed_python_executable": "/mnt/scratch/users/ass2009/LAMMPS2AMBER/scratchpad/pva_glu_check/venv/bin/python",
+    "residue_count": 162,
+    "topology": "structure.prmtop",
+    "total_charge_e": 1.1102230246251565e-16
+  },
+  "cellulose_forge_version": "1.2.0",
+  "chain_boundary": "finite",
+  "chain_count": 18,
+  "chirality_validation": {
+    "configuration": "D-cellulose",
+    "expected_signed_volume_sign": "negative",
+    "minimum_absolute_signed_volume_angstrom3": 1.4897228914310863,
+    "residue_count": 144,
+    "status": "passed",
+    "stereocentre": "C1",
+    "substituent_order": [
+      "O5",
+      "C2",
+      "H1"
+    ]
+  },
+  "closest_longitudinal_periodic_image_contact": {
+    "atom_index": 1702,
+    "atom_name": "H4O",
+    "chain_id": 10,
+    "distance_angstrom": 10.630977429524705,
+    "image_atom_index": 1540,
+    "image_atom_name": "HO1"
+  },
+  "crystallographic_atom_count": 3024,
+  "degree_polymerization": 8,
+  "force_field": "GLYCAM",
+  "force_field_atom_count": 3078,
+  "force_field_release": "leaprc.GLYCAM_06j-1",
+  "geometry_annotations": [
+    "shape=slab face=(1,1,0) layers=3",
+    "chains_per_layer=6 total_chains=18",
+    "degree_polymerization=8",
+    "chain_boundary=finite",
+    "d_hkl=5.316996 angstrom",
+    "vacuum=30.000000 angstrom",
+    "padding_z=12.000000 angstrom total longitudinal padding",
+    "surface normal aligned with Cartesian -z; chains aligned with Cartesian -y",
+    "orientation_transform=proper_rotation determinant=+1",
+    "chain numbering starts at requested low-z face; within each layer low-x to high-x",
+    "size_mode=exact_counts"
+  ],
+  "lammps_validation": {
+    "angle_count": 5922,
+    "atom_count": 3078,
+    "atom_type_count": 6,
+    "bond_count": 3204,
+    "data": "system.data",
+    "dihedral_count": 11232,
+    "dispersion_correction": false,
+    "improper_count": 0,
+    "input": "in.cellulose",
+    "input_scope": "single-point run 0 validation; not a dynamics protocol",
+    "special_bonds": "lj/coul 0 0 1",
+    "urey_bradley_count": 0,
+    "weighted_one_four_count": 0,
+    "zero_force_constant_one_four_dihedrals": 0
+  },
+  "md_engines": [
+    "gromacs",
+    "lammps",
+    "amber"
+  ],
+  "outputs": {
+    "amber_coordinates": "structure.inpcrd",
+    "amber_minimization_input": "min.in",
+    "amber_nvt_input": "nvt.in",
+    "amber_topology": "structure.prmtop",
+    "coordinates": "structure.pdb",
+    "gromacs_coordinates": "structure.gro",
+    "gromacs_minimization_input": "minim.mdp",
+    "gromacs_nvt_input": "nvt.mdp",
+    "gromacs_topology": "system.top",
+    "lammps_data": "system.data",
+    "lammps_input": "in.cellulose"
+  },
+  "reference_generation": {
+    "chemical_residues": [
+      "0GB",
+      "4GB",
+      "4GB",
+      "4GB",
+      "4GB",
+      "4GB",
+      "4GB",
+      "4GB",
+      "ROH"
+    ],
+    "degree_polymerization": 8,
+    "force_field": "GLYCAM",
+    "gromacs_conversion": {
+      "fudge_lj": 1.0,
+      "fudge_qq": 1.0,
+      "gromacs_coordinates": "cellulose_chain.gro",
+      "gromacs_topology": "cellulose_chain.top",
+      "molecule_count": 1,
+      "molecule_name": "CELLULOSE_CHAIN",
+      "parmed_python_executable": "/mnt/scratch/users/ass2009/LAMMPS2AMBER/scratchpad/pva_glu_check/venv/bin/python"
+    },
+    "leaprc": "leaprc.GLYCAM_06j-1",
+    "outputs": {
+      "inpcrd": "cellulose_chain.inpcrd",
+      "leap": "cellulose_chain.leap",
+      "pdb": "cellulose_chain.pdb",
+      "prmtop": "cellulose_chain.prmtop"
+    },
+    "tleap_executable": "/users/ass2009/miniconda3/envs/AmberTools25/bin/tleap",
+    "tleap_residues": [
+      "ROH",
+      "4GB",
+      "4GB",
+      "4GB",
+      "4GB",
+      "4GB",
+      "4GB",
+      "4GB",
+      "0GB"
+    ],
+    "validation": {
+      "atom_count": 171,
+      "cap_residue_count": 1,
+      "glucose_residue_count": 8,
+      "scaling": {
+        "SCEE_SCALE_FACTOR": [
+          1.0
+        ],
+        "SCNB_SCALE_FACTOR": [
+          1.0
+        ]
+      },
+      "topology_residue_count": 9,
+      "total_charge": 1.1102230246251565e-16
+    }
+  },
+  "shape": "slab"
+}

@@ -52,7 +52,7 @@ def main():
         raise ValueError("Compile the current manuscript before making the preprint package")
     bundle = PAPER / "lammps2amber-preprint.zip"
     included = [p for p in PAPER.rglob("*") if p.is_file() and
-                p.suffix in {".tex", ".bib", ".pdf", ".json", ".md", ".py", ".sh", ".time", ".log", ".gz"}]
+                p.suffix in {".tex", ".bib", ".pdf", ".json", ".md", ".py", ".sh", ".time", ".log", ".out", ".in", ".gz"}]
     with zipfile.ZipFile(bundle, "w", compression=zipfile.ZIP_DEFLATED) as archive:
         for path in sorted(included):
             archive.write(path, arcname="lammps2amber-preprint/" + str(path.relative_to(PAPER)))

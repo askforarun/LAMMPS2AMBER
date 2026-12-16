@@ -41,8 +41,7 @@ Covalently percolating crystals remain outside the validated examples.
 
 ### 1. Install
 
-Use Python 3.11 or newer. Once the first PyPI release is published, install
-LAMMPS2AMBER with:
+Use Python 3.11 or newer. Install [LAMMPS2AMBER from PyPI](https://pypi.org/project/lammps2amber/):
 
 ```bash
 python -m pip install lammps2amber
@@ -55,7 +54,7 @@ For energy validation and the OpenMM example, install the optional dependencies:
 python -m pip install 'lammps2amber[validation]'
 ```
 
-Until that release is available, install from the public repository:
+Alternatively, install from the public repository:
 
 ```bash
 git clone https://github.com/askforarun/LAMMPS2AMBER.git

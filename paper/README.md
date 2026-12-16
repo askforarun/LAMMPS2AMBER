@@ -132,7 +132,9 @@ Commit `68e9732` contains the tested software and benchmark materials.
 Upload `lammps2amber-preprint.zip` as the accompanying reproducibility material
 where the submission service supports it. It contains the software snapshot;
 the manuscript does not claim that this package already has a public DOI.
-A PyPI release is planned by the author and is not yet claimed as published.
+Version 0.1.1 is published at https://pypi.org/project/lammps2amber/0.1.1/.
+The published source archive was checked against every package Python file
+in this checkout; all match.
 
 The related AMBER2LAMMPS DOI metadata was verified through Crossref. The
 GLYCAM06 citation metadata was checked against the publisher/Crossref record.

@@ -40,9 +40,8 @@ All energy-component and force-component differences are zero in the recorded
 LAMMPS check. This preparation is explicit because the released converter
 accepts Fourier torsions, not arbitrary CHARMM force fields.
 
-The refreshed fixture is supplied in the GitHub repository and preprint package.
-The previous `lammps2amber` converter from PyPI 0.1.1 also reads it, but its source archive predates
-this fixture regeneration; use the files from this checkout.
+The fixture and its regeneration scripts are supplied in the GitHub repository
+and preprint package.
 
 ## Convert and validate
 

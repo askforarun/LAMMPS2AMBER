@@ -98,7 +98,7 @@
   "upstream_source_license": "GPL-3.0-or-later; https://github.com/askforarun/cellulose-forge/blob/652ff761f08a0f8a715d0ae360f65eaad3c964df/LICENSE",
   "atom_order_note": "Source and reference share atom order; tutorial uses 18 whole-chain CEL residues, reference retains 162 GLYCAM/cap residues",
   "files_sha256": {
-    "README.md": "5c381ddab677a5586002b888595045432f396ac587a9cf25c536b232d33ccac8",
+    "README.md": "978b07a9435753c5e77468be0e4a1fd5572f45d9a6b2b39117e004a58ae1a363",
     "check_preparation.py": "67ca8507a53cc2e94eb4f7eeec9237829cb4b84433e0745078b800af98260567",
     "check_reference.py": "2ed9e6eda34ab17c0dc4d7a9fc6171bf42ca04d625f1656ab5d13d9e0edd104a",
     "forge_native/build_report.json": "1f63ce644b00d2e6328e98fe91c652c296c3ce818bbf0a9d783cc338f48de29e",

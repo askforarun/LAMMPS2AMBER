@@ -16,7 +16,7 @@
     "lammps2openmm/conversion.py": "7d2272224597a356698a49e82cd5f44b2ea2081bc3efa25b3860c80a2135a3dc",
     "lammps2openmm/percolation.py": "81dccafec5783d9c755fba9d96527ba84f6781baddb53cfb1af4a2f7b47ac97d",
     "lammps2openmm/validation.py": "29618250a7b1a5dce6dd5fc9c8343fbecc8f750851b341cbc09ecfc9233894fb",
-    "pyproject.toml": "b954eef90d282c883157a976447beb10fc941cc0ee87c7ef7496a53617092f5c"
+    "pyproject.toml": "9924ee9f444807b12296af3026d5e4323aa7ddde83cfc91df9f788c754e8e893"
   },
   "data_files_sha256": {
     "network_checks.json": "fcaae75a1da085976aa62a1cd1d9c07ad010fbd2dfea429a886edd1f0541e7e8",
@@ -31,7 +31,7 @@
   "validation_stage_directory": "scratchpad/preprint_refresh_20261215/checked",
   "note": "Current snapshot hashes and original benchmark hashes are recorded separately; the numerical modules are identical across the project rename.",
   "source_archive": "lammps2openmm-source.tar.gz",
-  "source_archive_sha256": "fc00749347d17ad56c0d16d4219db3184f97ed5ca7b19a5434b7c21b4495a03c",
+  "source_archive_sha256": "e6c8f0dd622d1ac5d617f2c02e2b425867ecd9485b597dab622143aaebf06f37",
   "manuscript_author_statements": {
     "funding": "This work received no funding.",
     "competing_interests": "The author declares no competing financial interests.",
@@ -41,7 +41,7 @@
     "source_repository": "https://github.com/askforarun/cellulose-forge",
     "source_commit": "652ff761f08a0f8a715d0ae360f65eaad3c964df",
     "source_version": "1.2.0",
-    "provenance_sha256": "b398bd488a575ff78e94edd92c804d7c7bf7391ba52569d4707d15f131b1d1e1",
+    "provenance_sha256": "4795e3e8bfab2c02ef5365a3366f8cabbaf07132531a912d35c323c4968029cd",
     "results_directory": "scratchpad/cellulose_forge_refresh",
     "test_suite": "49 passed",
     "converter_implementation": "Numerical modules moved byte-for-byte from lammps2amber; names, entry points and metadata changed separately"
@@ -59,7 +59,7 @@
   "project_rename": {
     "project": "LAMMPS2OpenMM",
     "distribution": "lammps2openmm",
-    "version": "0.2.0",
+    "version": "0.1.0",
     "date": "2026-12-17",
     "legacy_api_and_cli": "lammps2amber compatibility aliases retained",
     "unchanged_numerical_modules": {
@@ -85,6 +85,8 @@
       }
     },
     "scope": "Current AMBER-family backend only; percolating covalent networks require OpenMM rather than the native AMBER workflow considered here.",
-    "tests": "49 passed; installed-wheel API, legacy alias and small-system energy comparison passed"
+    "tests": "49 passed; installed-wheel API, legacy alias and small-system energy comparison passed",
+    "initial_candidate_version": "0.2.0 (superseded before publication)",
+    "release_status": "First LAMMPS2OpenMM release; prepared, not yet uploaded"
   }
 }

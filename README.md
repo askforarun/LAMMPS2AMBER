@@ -80,9 +80,7 @@ For conversion only, omit the extra: `python -m pip install .`.
 The tutorial commands below use files from the repository root, including
 when the converter itself was installed from PyPI.
 
-The previous published release remains
-[`lammps2amber` 0.1.1](https://pypi.org/project/lammps2amber/0.1.1/).
-The renamed package retains `from lammps2amber import convert, validate` and
+The package also provides `from lammps2amber import convert, validate` and
 the `lammps2amber` command as compatibility aliases. New scripts should use
 `from lammps2openmm import convert, validate` and `lammps2openmm`.
 

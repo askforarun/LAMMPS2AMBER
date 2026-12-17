@@ -31,7 +31,7 @@
   "validation_stage_directory": "scratchpad/preprint_refresh_20261215/checked",
   "note": "Current snapshot hashes and original benchmark hashes are recorded separately; the numerical modules are identical across the project rename.",
   "source_archive": "lammps2openmm-source.tar.gz",
-  "source_archive_sha256": "e6c8f0dd622d1ac5d617f2c02e2b425867ecd9485b597dab622143aaebf06f37",
+  "source_archive_sha256": "82fada3ebd8bcfe9c611e3f8100dfe6cf9bcb1c09f37e8040d7ea49e8be66f4d",
   "manuscript_author_statements": {
     "funding": "This work received no funding.",
     "competing_interests": "The author declares no competing financial interests.",
@@ -87,6 +87,17 @@
     "scope": "Current AMBER-family backend only; percolating covalent networks require OpenMM rather than the native AMBER workflow considered here.",
     "tests": "49 passed; installed-wheel API, legacy alias and small-system energy comparison passed",
     "initial_candidate_version": "0.2.0 (superseded before publication)",
-    "release_status": "First LAMMPS2OpenMM release; prepared, not yet uploaded"
+    "release_status": "First LAMMPS2OpenMM release 0.1.0 published on PyPI and verified 2026-12-17"
+  },
+  "pypi_release": {
+    "name": "lammps2openmm",
+    "version": "0.1.0",
+    "url": "https://pypi.org/project/lammps2openmm/0.1.0/",
+    "verified_on": "2026-12-17",
+    "files_sha256": {
+      "lammps2openmm-0.1.0-py3-none-any.whl": "463718c1994122daf2c3ca929522dbdb4164a4a36b823573e14591d710a7d79b",
+      "lammps2openmm-0.1.0.tar.gz": "cd04580fe9ccf2f67873ec0555d1e913e90e624157567d26e5edffec0e6a475f"
+    },
+    "verification": "Public PyPI JSON API hashes match both local upload artifacts"
   }
 }

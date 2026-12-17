@@ -55,7 +55,7 @@ with the same checks before simulation.
 
 ### 1. Install
 
-Use Python 3.11 or newer. Install a published release from PyPI with:
+Use Python 3.11 or newer. [LAMMPS2OpenMM 0.1.0 is available on PyPI](https://pypi.org/project/lammps2openmm/0.1.0/):
 
 ```bash
 python -m pip install lammps2openmm

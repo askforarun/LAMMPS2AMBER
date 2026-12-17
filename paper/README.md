@@ -139,8 +139,8 @@ CHARMM-to-Fourier preparation and its zero-difference LAMMPS check are included.
 Upload `lammps2openmm-preprint.zip` as the accompanying reproducibility material
 where the submission service supports it. It contains the software snapshot;
 the manuscript does not claim that this package already has a public DOI.
-The first `lammps2openmm` release is prepared as version 0.1.0 and has not yet
-been uploaded to PyPI. The numerical modules were moved without
+The first `lammps2openmm` release, version 0.1.0, is published at
+https://pypi.org/project/lammps2openmm/0.1.0/ Both uploaded file hashes match the checked local artifacts. The numerical modules were moved without
 changing their contents; package metadata, entry points and compatibility aliases
 are recorded separately from the original benchmark source hashes.
 
@@ -152,7 +152,7 @@ input provenance is recorded with the fixture. The repository and manuscript hav
 ## Project rename
 
 The manuscript, package and command are now LAMMPS2OpenMM / `lammps2openmm`.
-The new source and wheel are prepared as version 0.1.0. Existing Python imports
+The first source and wheel release is published as version 0.1.0. Existing Python imports
 and the `lammps2amber` command remain compatibility aliases. All 49 regression
 tests pass under the renamed package; the installed wheel also passed a
 small-system conversion/energy check and the legacy API identity check.

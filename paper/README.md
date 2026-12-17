@@ -1,6 +1,6 @@
-# LAMMPS2AMBER preprint submission files
+# LAMMPS2OpenMM preprint submission files
 
-**LAMMPS2AMBER: Converting LAMMPS Data Files to AMBER Topologies for OpenMM**
+**LAMMPS2OpenMM: Converting LAMMPS Data Files for OpenMM Simulations**
 
 The draft covers a molecular mixture, a finite-chain cellulose Iβ crystalline
 slab, and a periodically percolating poly(vinyl alcohol)–glutaraldehyde network.
@@ -9,15 +9,15 @@ author's request. No replacement figure is inserted.
 
 ## Contents
 
-- `lammps2amber.tex`, `lammps2amber.bib`: manuscript and bibliography.
-- `lammps2amber.pdf`: compiled manuscript.
+- `lammps2openmm.tex`, `lammps2openmm.bib`: manuscript and bibliography.
+- `lammps2openmm.pdf`: compiled manuscript.
 - `data/*.json`: measured energy, parameter, geometry and provenance reports.
 - `data/*_table.tex`, `data/results_macros.tex`: generated numerical content.
 - `data/run_logs/`: separate-stage wall-time and maximum-resident-memory logs.
-- `data/lammps2amber-source.tar.gz`: exact code/test/small-fixture source snapshot,
+- `data/lammps2openmm-source.tar.gz`: exact code/test/small-fixture source snapshot,
   with its own file manifest; source hash recorded in `software_provenance.json`.
 - `scripts/`: benchmark, collection, table-generation and packaging scripts.
-- `lammps2amber-preprint.zip`: manuscript and accompanying reproducibility package.
+- `lammps2openmm-preprint.zip`: manuscript and accompanying reproducibility package.
 
 The 112 MB network input and large converted files are not included in this
 package. Their hashes and the benchmark workflow are recorded, but the
@@ -101,13 +101,13 @@ After table generation, compile from `paper/` with a LaTeX distribution that
 includes `achemso` and BibTeX, for example:
 
 ```bash
-latexmk -pdf lammps2amber.tex
+latexmk -pdf lammps2openmm.tex
 ```
 
 A Tectonic installation with the required bundle cached also works:
 
 ```bash
-tectonic --only-cached --keep-logs lammps2amber.tex
+tectonic --only-cached --keep-logs lammps2openmm.tex
 ```
 
 The build used here places intermediates in `scratchpad/preprint_build/`.
@@ -129,20 +129,36 @@ The acknowledgements disclose AI assistance. No computing acknowledgement has
 been added without author confirmation. Editorial reminders have been removed
 from the manuscript; the author should review and approve the submission files.
 
-The public software repository is https://github.com/askforarun/LAMMPS2AMBER.
-The converter implementation matches PyPI 0.1.1; the current cellulose fixture
+The public software repository is https://github.com/askforarun/LAMMPS2OpenMM.
+The numerical converter routines are unchanged from the former `lammps2amber`
+PyPI 0.1.1 release; the current cellulose fixture
 was regenerated directly with CelluloseForge 1.2.0, commit
 `652ff761f08a0f8a715d0ae360f65eaad3c964df`. Raw Forge exports, the explicit
 CHARMM-to-Fourier preparation and its zero-difference LAMMPS check are included.
 
-Upload `lammps2amber-preprint.zip` as the accompanying reproducibility material
+Upload `lammps2openmm-preprint.zip` as the accompanying reproducibility material
 where the submission service supports it. It contains the software snapshot;
 the manuscript does not claim that this package already has a public DOI.
-Version 0.1.1 is published at https://pypi.org/project/lammps2amber/0.1.1/.
-The published source archive was checked against every package Python file
-in this checkout; all match.
+The previous `lammps2amber` 0.1.1 release is published at
+https://pypi.org/project/lammps2amber/0.1.1/. The renamed `lammps2openmm` 0.2.0
+release has not been uploaded to PyPI. The numerical modules were moved without
+changing their contents; package metadata, entry points and compatibility aliases
+are recorded separately from the original benchmark source hashes.
 
 The related AMBER2LAMMPS DOI metadata was verified through Crossref. The
 GLYCAM06 citation metadata was checked against the publisher/Crossref record.
 The cellulose model uses the CelluloseForge crystallographic builder; exact
 input provenance is recorded with the fixture. The repository and manuscript have been pushed to the public GitHub repository.
+
+## Project rename
+
+The manuscript, package and command are now LAMMPS2OpenMM / `lammps2openmm`.
+The new source and wheel are prepared as version 0.2.0. Existing Python imports
+and the `lammps2amber` command remain compatibility aliases. All 49 regression
+tests pass under the renamed package; the installed wheel also passed a
+small-system conversion/energy check and the legacy API identity check.
+Original benchmark code hashes and the byte-identical numerical-module mapping
+are retained in `software_provenance.json`. Historical logs keep their original
+names and paths. The current implementation supports only the stated
+AMBER-family forms. Native AMBER checks concern finite systems; covalently
+percolating networks require the tested OpenMM periodic geometry.

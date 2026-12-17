@@ -5,9 +5,9 @@ from pathlib import Path
 import parmed
 import pytest
 
-from lammps2amber import convert
-from lammps2amber._lammps_to_gro import detect_element_from_mass
-from lammps2amber.cli import main
+from lammps2openmm import convert
+from lammps2openmm._lammps_to_gro import detect_element_from_mass
+from lammps2openmm.cli import main
 
 FIXTURE = Path(__file__).resolve().parents[1] / "examples" / "binary_mixture.data"
 TEXT = FIXTURE.read_text()

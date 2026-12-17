@@ -1,7 +1,7 @@
 """Build the fixture directly with pinned CelluloseForge 1.2.0 and AmberTools.
 
 Preserve native exports and prepare equivalent Fourier torsions for the
-released LAMMPS2AMBER input domain. No CelluloseForge source is copied here.
+released LAMMPS2OpenMM input domain. No CelluloseForge source is copied here.
 """
 
 import argparse
@@ -90,7 +90,7 @@ def prepare(native, output, command):
                         "identity": "K*(1+cos(n*phi-phase)); all CHARMM 1-4 weights exactly zero",
                         "coordinates_box_charges_connectivity_unchanged": True,
                         "input_settings": "Prepared input uses PPPM 1e-6 and analytic Coulomb (table 0)"},
-        "reference_amber_origin": "Independent ParmEd export of CelluloseForge system.top and structure.gro; not LAMMPS2AMBER output; untouched native AMBER export also retained under forge_native",
+        "reference_amber_origin": "Independent ParmEd export of CelluloseForge system.top and structure.gro; not LAMMPS2OpenMM output; untouched native AMBER export also retained under forge_native",
         "atom_count": len(reference.atoms), "residue_count": len(reference.residues),
         "box_angstrom_degrees": reference.box.tolist(), "parmed_version": parmed.__version__,
         "upstream_source_license": f"GPL-3.0-or-later; {REPOSITORY}/blob/{COMMIT}/LICENSE",

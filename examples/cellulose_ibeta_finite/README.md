@@ -41,20 +41,20 @@ LAMMPS check. This preparation is explicit because the released converter
 accepts Fourier torsions, not arbitrary CHARMM force fields.
 
 The refreshed fixture is supplied in the GitHub repository and preprint package.
-The converter from PyPI 0.1.1 reads it, but that release's source archive predates
+The previous `lammps2amber` converter from PyPI 0.1.1 also reads it, but its source archive predates
 this fixture regeneration; use the files from this checkout.
 
 ## Convert and validate
 
-Run from the LAMMPS2AMBER repository root in an environment with the validation
+Run from the LAMMPS2OpenMM repository root in an environment with the validation
 extra and a working LAMMPS executable. Use new output directories:
 
 ```bash
-lammps2amber convert examples/cellulose_ibeta_finite/system.data \
+lammps2openmm convert examples/cellulose_ibeta_finite/system.data \
   --residue-block 171:CEL:18 --one-four-scaling glycam \
   --out scratchpad/cellulose_amber
 
-lammps2amber validate examples/cellulose_ibeta_finite/system.data \
+lammps2openmm validate examples/cellulose_ibeta_finite/system.data \
   --amber scratchpad/cellulose_amber --out scratchpad/cellulose_energy \
   --mix arithmetic --special-bonds 'lj/coul 0 0 1' --no-lj-tail
 ```
@@ -78,7 +78,7 @@ LAMMPS input is included as `in.lammps`.
 The Python API equivalent is:
 
 ```python
-from lammps2amber import convert, validate
+from lammps2openmm import convert, validate
 
 source = 'examples/cellulose_ibeta_finite/system.data'
 convert(source, 'scratchpad/cellulose_api_amber', [(171, 'CEL', 18)],
@@ -98,7 +98,7 @@ mixed GLYCAM–GAFF2 scaling and hybrid pair styles are not supported by this ro
 
 `reference.prmtop` and `reference.inpcrd` were exported separately from the
 direct Forge GLYCAM `system.top` and `structure.gro` with ParmEd. They were not created
-by LAMMPS2AMBER. To compare the converted and independent reference parameters
+by LAMMPS2OpenMM. To compare the converted and independent reference parameters
 at the same intact-chain geometry:
 
 ```bash
@@ -159,7 +159,7 @@ git clone https://github.com/askforarun/cellulose-forge.git scratchpad/cellulose
 git -C scratchpad/cellulose_forge_source checkout --detach 652ff761f08a0f8a715d0ae360f65eaad3c964df
 ```
 
-Run the generator from the LAMMPS2AMBER root:
+Run the generator from the LAMMPS2OpenMM root:
 
 ```bash
 python examples/cellulose_ibeta_finite/generate.py \
@@ -168,4 +168,4 @@ python examples/cellulose_ibeta_finite/generate.py \
 
 The output directory must be new. The upstream source is GPL-3.0-or-later;
 its license is linked in `provenance.json`. This example records the source
-of the generated model separately from LAMMPS2AMBER's implementation.
+of the generated model separately from LAMMPS2OpenMM's implementation.

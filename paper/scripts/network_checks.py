@@ -19,8 +19,8 @@ import openmm as mm
 from openmm import app, unit
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from lammps2amber._lammps_to_gro import find_1_4_pairs_bfs, iter_data_lines, read_section
-from lammps2amber.percolation import analyze_percolation, compute_report, read_lammps_data
+from lammps2openmm._lammps_to_gro import find_1_4_pairs_bfs, iter_data_lines, read_section
+from lammps2openmm.percolation import analyze_percolation, compute_report, read_lammps_data
 
 logging.disable(logging.INFO)
 snapshot, bundle, output = map(Path, sys.argv[1:])

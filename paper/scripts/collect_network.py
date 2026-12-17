@@ -55,12 +55,13 @@ def main():
                           (checked, ["validate.time", "validate.log", "network_checks.time", "network_checks.log"])]:
         for name in names:
             shutil.copyfile(folder / name, logs / name)
-    software = [*sorted((ROOT / "lammps2amber").glob("*.py")), ROOT / "pyproject.toml"]
+    software = [*sorted((ROOT / "lammps2openmm").glob("*.py")),
+                *sorted((ROOT / "lammps2amber").glob("*.py")), ROOT / "pyproject.toml"]
     record = {"collected_at_utc": datetime.now(timezone.utc).isoformat(),
               "code_files_sha256": {str(p.relative_to(ROOT)): sha256(p.read_bytes()).hexdigest() for p in software},
               "data_files_sha256": {p.name: sha256(p.read_bytes()).hexdigest() for p in DATA.glob("*.json")},
               "conversion_stage_directory": str(converted), "validation_stage_directory": str(checked),
-              "note": "Source-file hashes identify the measured working-tree snapshot; publication archive identifier pending author confirmation."}
+              "note": "Source-file hashes identify the collected benchmark implementation and metadata."}
     (DATA / "software_provenance.json").write_text(json.dumps(record, indent=2) + "\n")
     print("Successful, hash-matched network reports and separate-stage timings collected.")
 

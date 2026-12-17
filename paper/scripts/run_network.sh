@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=l2a_preprint
+#SBATCH --job-name=l2o_preprint
 #SBATCH --partition=nodes
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=16G
@@ -18,11 +18,11 @@ fi
 mkdir -p "$benchmark_out"
 export PYTHONDONTWRITEBYTECODE=1 OPENMM_CPU_THREADS=1 OMP_NUM_THREADS=1 UCX_TLS=self
 /usr/bin/time -v -o "$benchmark_out/convert.time" \
-    lammps2amber convert "$snapshot" \
+    lammps2openmm convert "$snapshot" \
     --residue-block 150:PVA:2100 --residue-block 31:GLU:1050 \
     --out "$benchmark_out/amber" > "$benchmark_out/convert.log" 2>&1
 /usr/bin/time -v -o "$benchmark_out/validate.time" \
-    lammps2amber validate "$snapshot" --amber "$benchmark_out/amber" \
+    lammps2openmm validate "$snapshot" --amber "$benchmark_out/amber" \
     --out "$benchmark_out/energy" --mix arithmetic --special-bonds amber \
     > "$benchmark_out/validate.log" 2>&1
 /usr/bin/time -v -o "$benchmark_out/network_checks.time" \

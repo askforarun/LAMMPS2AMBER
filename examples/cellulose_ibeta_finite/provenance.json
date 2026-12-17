@@ -83,7 +83,7 @@
     "coordinates_box_charges_connectivity_unchanged": true,
     "input_settings": "Prepared input uses PPPM 1e-6 and analytic Coulomb (table 0)"
   },
-  "reference_amber_origin": "Independent ParmEd export of CelluloseForge system.top and structure.gro; not LAMMPS2AMBER output; untouched native AMBER export also retained under forge_native",
+  "reference_amber_origin": "Independent ParmEd export of CelluloseForge system.top and structure.gro; not LAMMPS2OpenMM output; untouched native AMBER export also retained under forge_native",
   "atom_count": 3078,
   "residue_count": 162,
   "box_angstrom_degrees": [
@@ -98,15 +98,15 @@
   "upstream_source_license": "GPL-3.0-or-later; https://github.com/askforarun/cellulose-forge/blob/652ff761f08a0f8a715d0ae360f65eaad3c964df/LICENSE",
   "atom_order_note": "Source and reference share atom order; tutorial uses 18 whole-chain CEL residues, reference retains 162 GLYCAM/cap residues",
   "files_sha256": {
-    "README.md": "61758c4c44d33d23a04b8efe32ff8329a012c3e619e70ae32b426f4cf6e41645",
+    "README.md": "5c381ddab677a5586002b888595045432f396ac587a9cf25c536b232d33ccac8",
     "check_preparation.py": "67ca8507a53cc2e94eb4f7eeec9237829cb4b84433e0745078b800af98260567",
-    "check_reference.py": "a8f7f346b296d8c98b15fbbbda9afeb8a2d7eb945e254458fc161379c6dea30d",
+    "check_reference.py": "2ed9e6eda34ab17c0dc4d7a9fc6171bf42ca04d625f1656ab5d13d9e0edd104a",
     "forge_native/build_report.json": "1f63ce644b00d2e6328e98fe91c652c296c3ce818bbf0a9d783cc338f48de29e",
     "forge_native/in.lammps": "d31723ab3e5624953e572d7adcf7da3f8c8388c78c0f33cf1aef4a0549420932",
     "forge_native/structure.inpcrd": "4fb06f40e4b001b431ed894d5d5d66e6b6a5dce708868b0f319c6681cf79a6bd",
     "forge_native/structure.prmtop": "917e582115cefc6da5862903bf187823ea438f7cc3717ad9a1682347168c7075",
     "forge_native/system.data": "9962ea0d8eb688f6b9869dce3059b616dbbcf086cae355c0c53aeb3991555d6d",
-    "generate.py": "b7997e5fa03cd5781fd68c24b104b320c730fad2598e334505f1871c42a37d9c",
+    "generate.py": "0a493b64002e9ba818efe82bcd8a645a66a038de2b70cf24eebc1e28c45aeb95",
     "in.lammps": "53f67b7547c6abb5b1daff8c834c8e7d6c972891c1a1aabe2f0c153699e080ff",
     "reference.inpcrd": "da3ca5bb8febc1a575e79f4b1f33ac9c4c34ff71894d2651199a86aa19c1386b",
     "reference.prmtop": "2be2c6c673f9019fe51efc6da1f22ba4a8eba09e16fff178463f1e5376a1a4da",
@@ -115,6 +115,6 @@
     "structure.png": "4e42b625a9d5c941563f0974b449078c44d2d27b8b1a61c5d22ee3d037706eea",
     "system.data": "4434497d4e6509a206034983a0fd187c14c07362f29dab23128fb81ad5d2488a"
   },
-  "generation_script_sha256": "b7997e5fa03cd5781fd68c24b104b320c730fad2598e334505f1871c42a37d9c",
+  "generation_script_sha256": "0a493b64002e9ba818efe82bcd8a645a66a038de2b70cf24eebc1e28c45aeb95",
   "regeneration_verified": "Final generate.py rerun reproduced all physical inputs/reference files; only AMBER topology timestamps may differ."
 }

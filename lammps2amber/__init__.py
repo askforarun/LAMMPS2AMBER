@@ -1,6 +1,5 @@
-"""Export supported LAMMPS snapshots to AMBER files."""
+"""Compatibility API for the former lammps2amber package name."""
 
-from .conversion import convert
-from .validation import validate
+from lammps2openmm import convert, validate
 
 __all__ = ["convert", "validate"]

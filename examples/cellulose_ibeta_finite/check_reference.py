@@ -1,4 +1,4 @@
-"""Compare a LAMMPS2AMBER bundle with the independent GLYCAM AMBER reference.
+"""Compare a LAMMPS2OpenMM bundle with the independent GLYCAM AMBER reference.
 
 The same intact-chain geometry is used for both parameter sets. OpenMM uses no
 dispersion correction; --engine sander uses the native executable and its PME defaults (including
@@ -98,7 +98,7 @@ def sander_energy(prmtop, xyz, box, output, executable):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--amber", type=Path, required=True, help="Directory made by lammps2amber convert")
+    parser.add_argument("--amber", type=Path, required=True, help="Directory made by lammps2openmm convert")
     parser.add_argument("--engine", choices=("openmm", "sander"), default="openmm")
     parser.add_argument("--out", type=Path, required=True, help="New JSON result file")
     parser.add_argument("--sander", default="sander", help="Native AMBER executable for --engine sander")
@@ -107,7 +107,7 @@ def main():
         parser.error("--out must be new")
     from parmed.amber import Rst7
     coordinates = Rst7.open(str(HERE / "reference.inpcrd"))
-    from lammps2amber.conversion import read_snapshot
+    from lammps2openmm.conversion import read_snapshot
     _, _, source_box = read_snapshot((HERE / "system.data").read_bytes())
     xyz = intact_positions(source_box, coordinates.natom)
     if args.engine == "sander":

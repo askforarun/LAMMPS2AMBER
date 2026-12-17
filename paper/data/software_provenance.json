@@ -1,14 +1,22 @@
 {
   "collected_at_utc": "2026-12-15T16:59:51.633582+00:00",
   "code_files_sha256": {
-    "lammps2amber/__init__.py": "5191c4b9d907d61b93760a8f0f4d179cdec8f15f2f3e1e81e95de27533c64127",
-    "lammps2amber/_input.py": "cc444c36131111801cc2574de40af4590ccaab52581f43f5ce1395105b9ba228",
-    "lammps2amber/_lammps_to_gro.py": "345fc07ef0e2d67b8ed5ca06c07367001b1b157761c8d39870d649215debcdf5",
-    "lammps2amber/cli.py": "6891cc03fea2314dbf1eda545a3d66d14073e1787c81c7b7008f1872df5ea3e2",
-    "lammps2amber/conversion.py": "7d2272224597a356698a49e82cd5f44b2ea2081bc3efa25b3860c80a2135a3dc",
-    "lammps2amber/percolation.py": "81dccafec5783d9c755fba9d96527ba84f6781baddb53cfb1af4a2f7b47ac97d",
-    "lammps2amber/validation.py": "29618250a7b1a5dce6dd5fc9c8343fbecc8f750851b341cbc09ecfc9233894fb",
-    "pyproject.toml": "bebad5a1ba03d77fce0f24a3f01dae10050a75304a1bb82d4822fa275f19ceb7"
+    "lammps2amber/__init__.py": "90bd062912abf3ab45d48ae0cfd50bc3b5c7bcb5d6b01fad9fa945041bb4f461",
+    "lammps2amber/_input.py": "68b2b36e97533ee7006ec8d6c03073a8662371fd691cc4dbad02cbd1b0c40a3d",
+    "lammps2amber/_lammps_to_gro.py": "962c0c777964fc658c9444bd47769aed186932341bc9ca641a353d8d15e3302e",
+    "lammps2amber/cli.py": "68676888d79544c8d0a341e18fc69afed699bdf3f4698ab931432472d933cf37",
+    "lammps2amber/conversion.py": "d99f71efec0e389dbb9b0d5f878302e0b1968b625eb2fca299da659498486af3",
+    "lammps2amber/percolation.py": "188c685d6d80ee0fcf4519e01a1eb237a837b8049183b15bfc24b36383505891",
+    "lammps2amber/validation.py": "0f82af81cf81b78dc68c0fb2b9e95ff79e8a0ccff1129489ce31766a8c5d8a2d",
+    "lammps2openmm/__init__.py": "ecffa29764e9307677bb3626d2972d1a676e1f2d9dc10682cfad61397182d5c5",
+    "lammps2openmm/__main__.py": "8400db9ee6fcaa8f5d0bb173d776246f38f3d6cc95332ee69ed1f6ae933e0c89",
+    "lammps2openmm/_input.py": "cc444c36131111801cc2574de40af4590ccaab52581f43f5ce1395105b9ba228",
+    "lammps2openmm/_lammps_to_gro.py": "345fc07ef0e2d67b8ed5ca06c07367001b1b157761c8d39870d649215debcdf5",
+    "lammps2openmm/cli.py": "e634794c7ff546ae914e79399b5238b8c8d56c64c3c7bf2ac1a03224e7ab0bc1",
+    "lammps2openmm/conversion.py": "7d2272224597a356698a49e82cd5f44b2ea2081bc3efa25b3860c80a2135a3dc",
+    "lammps2openmm/percolation.py": "81dccafec5783d9c755fba9d96527ba84f6781baddb53cfb1af4a2f7b47ac97d",
+    "lammps2openmm/validation.py": "29618250a7b1a5dce6dd5fc9c8343fbecc8f750851b341cbc09ecfc9233894fb",
+    "pyproject.toml": "b954eef90d282c883157a976447beb10fc941cc0ee87c7ef7496a53617092f5c"
   },
   "data_files_sha256": {
     "network_checks.json": "fcaae75a1da085976aa62a1cd1d9c07ad010fbd2dfea429a886edd1f0541e7e8",
@@ -21,9 +29,9 @@
   },
   "conversion_stage_directory": "scratchpad/preprint_refresh_20261215/results",
   "validation_stage_directory": "scratchpad/preprint_refresh_20261215/checked",
-  "note": "Source-file hashes identify the measured working-tree snapshot supplied in the accompanying reproducibility package.",
-  "source_archive": "lammps2amber-source.tar.gz",
-  "source_archive_sha256": "26bec9a48ebc7be298a2f42c4084ea1630c6b87acc6e49868993591ddfbf8633",
+  "note": "Current snapshot hashes and original benchmark hashes are recorded separately; the numerical modules are identical across the project rename.",
+  "source_archive": "lammps2openmm-source.tar.gz",
+  "source_archive_sha256": "d936de39918a44866e8242e71971082d069fc35becce0c49b480e248178afe00",
   "manuscript_author_statements": {
     "funding": "This work received no funding.",
     "competing_interests": "The author declares no competing financial interests.",
@@ -33,9 +41,50 @@
     "source_repository": "https://github.com/askforarun/cellulose-forge",
     "source_commit": "652ff761f08a0f8a715d0ae360f65eaad3c964df",
     "source_version": "1.2.0",
-    "provenance_sha256": "f01e01e3b8465fd4d33658b22467a28aa7374fd805e66b171a0bda5720de5247",
+    "provenance_sha256": "b398bd488a575ff78e94edd92c804d7c7bf7391ba52569d4707d15f131b1d1e1",
     "results_directory": "scratchpad/cellulose_forge_refresh",
     "test_suite": "49 passed",
-    "converter_implementation": "unchanged from the network benchmark and published PyPI 0.1.1"
+    "converter_implementation": "Numerical modules moved byte-for-byte from lammps2amber; names, entry points and metadata changed separately"
+  },
+  "benchmark_code_files_sha256": {
+    "lammps2amber/__init__.py": "5191c4b9d907d61b93760a8f0f4d179cdec8f15f2f3e1e81e95de27533c64127",
+    "lammps2amber/_input.py": "cc444c36131111801cc2574de40af4590ccaab52581f43f5ce1395105b9ba228",
+    "lammps2amber/_lammps_to_gro.py": "345fc07ef0e2d67b8ed5ca06c07367001b1b157761c8d39870d649215debcdf5",
+    "lammps2amber/cli.py": "6891cc03fea2314dbf1eda545a3d66d14073e1787c81c7b7008f1872df5ea3e2",
+    "lammps2amber/conversion.py": "7d2272224597a356698a49e82cd5f44b2ea2081bc3efa25b3860c80a2135a3dc",
+    "lammps2amber/percolation.py": "81dccafec5783d9c755fba9d96527ba84f6781baddb53cfb1af4a2f7b47ac97d",
+    "lammps2amber/validation.py": "29618250a7b1a5dce6dd5fc9c8343fbecc8f750851b341cbc09ecfc9233894fb",
+    "pyproject.toml": "bebad5a1ba03d77fce0f24a3f01dae10050a75304a1bb82d4822fa275f19ceb7"
+  },
+  "project_rename": {
+    "project": "LAMMPS2OpenMM",
+    "distribution": "lammps2openmm",
+    "version": "0.2.0",
+    "date": "2026-12-17",
+    "legacy_api_and_cli": "lammps2amber compatibility aliases retained",
+    "unchanged_numerical_modules": {
+      "lammps2amber/conversion.py": {
+        "current_path": "lammps2openmm/conversion.py",
+        "sha256": "7d2272224597a356698a49e82cd5f44b2ea2081bc3efa25b3860c80a2135a3dc"
+      },
+      "lammps2amber/validation.py": {
+        "current_path": "lammps2openmm/validation.py",
+        "sha256": "29618250a7b1a5dce6dd5fc9c8343fbecc8f750851b341cbc09ecfc9233894fb"
+      },
+      "lammps2amber/percolation.py": {
+        "current_path": "lammps2openmm/percolation.py",
+        "sha256": "81dccafec5783d9c755fba9d96527ba84f6781baddb53cfb1af4a2f7b47ac97d"
+      },
+      "lammps2amber/_input.py": {
+        "current_path": "lammps2openmm/_input.py",
+        "sha256": "cc444c36131111801cc2574de40af4590ccaab52581f43f5ce1395105b9ba228"
+      },
+      "lammps2amber/_lammps_to_gro.py": {
+        "current_path": "lammps2openmm/_lammps_to_gro.py",
+        "sha256": "345fc07ef0e2d67b8ed5ca06c07367001b1b157761c8d39870d649215debcdf5"
+      }
+    },
+    "scope": "Current AMBER-family backend only; percolating covalent networks require OpenMM rather than the native AMBER workflow considered here.",
+    "tests": "49 passed; installed-wheel API, legacy alias and small-system energy comparison passed"
   }
 }

@@ -1,0 +1,17 @@
+INFO: Reading LAMMPS data file: /tmp/lammps2amber-afhj7yr3/snapshot.lammps
+INFO: Box dimensions (nm): 4.000 x 4.000 x 4.000
+INFO: Performing early validation...
+WARNING: Missing or empty optional sections: Impropers, Improper Coeffs
+INFO: Found 2 atom types
+INFO: Auto-generated atomtype names: {1: 'c1', 2: 'o1'}
+INFO: Found 16 atoms, total charge: 5.551115e-17
+INFO: Using periodic dihedral function
+INFO: Found 12 bonds, 8 angles, 4 dihedrals, 0 impropers
+INFO: Finding 1-4 pairs using bfs method...
+INFO: Found 4 1-4 pairs
+INFO: Wrote /tmp/lammps2amber-afhj7yr3/forcefield.itp
+INFO: Wrote /tmp/lammps2amber-afhj7yr3/network.itp
+INFO: Wrote /tmp/lammps2amber-afhj7yr3/topol.top
+INFO: Wrote /tmp/lammps2amber-afhj7yr3/system.gro
+INFO: Conversion complete!
+Installed wheel: new API, legacy API alias and energy validation pass

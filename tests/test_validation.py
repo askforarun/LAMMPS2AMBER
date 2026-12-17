@@ -7,8 +7,8 @@ import subprocess
 import numpy as np
 import pytest
 
-from lammps2amber import convert, validate
-from lammps2amber.validation import (
+from lammps2openmm import convert, validate
+from lammps2openmm.validation import (
     compare_terms,
     mixing_is_equivalent,
     net_charge_limit,

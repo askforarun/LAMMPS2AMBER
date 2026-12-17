@@ -11,9 +11,9 @@ import numpy as np
 import parmed
 import pytest
 
-from lammps2amber import convert, validate
-from lammps2amber.cli import main
-from lammps2amber.percolation import read_lammps_data, analyze_percolation
+from lammps2openmm import convert, validate
+from lammps2openmm.cli import main
+from lammps2openmm.percolation import read_lammps_data, analyze_percolation
 
 REPO = Path(__file__).resolve().parents[1]
 SMALL = REPO / "examples/binary_mixture.data"

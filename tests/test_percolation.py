@@ -2,7 +2,7 @@
 
 import pytest
 
-from lammps2amber.percolation import (
+from lammps2openmm.percolation import (
     analyze_percolation,
     compute_report,
     format_report,

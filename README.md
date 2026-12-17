@@ -1,12 +1,21 @@
-# Run OpenMM and AMBER simulations with AMBER force fields
+# LAMMPS2OpenMM: Convert LAMMPS data files for OpenMM
 
 **LAMMPS data → AMBER topology and coordinates → OpenMM**
 
-LAMMPS2AMBER converts existing LAMMPS models into AMBER files for use in
-OpenMM. It supports molecules, mixtures, and **periodically percolating
-systems**, including covalent networks and bonded crystals, within the
-[input and force-field limits](#input-requirements) below. It translates
-existing parameters; it does not assign a new force field to a structure.
+LAMMPS2OpenMM converts supported LAMMPS data files for simulations in OpenMM.
+**The current implementation is limited to AMBER-family force-field models,
+including the supported GAFF-style and native GLYCAM06 conventions**, and writes
+AMBER `.prmtop` and `.inpcrd` files. Support for other force-field families is
+future work. Existing parameters are translated without assigning a new force
+field; the detailed [input limits](#input-requirements) still apply.
+
+It supports molecules, mixtures and periodically percolating covalent networks.
+Suitable finite systems can also be run in native AMBER after boundary-crossing
+molecules are made whole and an appropriate simulation setup is supplied.
+The native AMBER checks reported here are single-point evaluations. **Covalently percolating networks
+cannot be simulated correctly through the native AMBER workflow used here:**
+they cannot be fully unwrapped, and require the periodic bonded and 1–4 geometry
+provided by the tested OpenMM workflow. Use OpenMM for those networks.
 
 Atom IDs determine output order. The converter retains the box, charges,
 and connectivity, including bonds across residue and periodic boundaries.
@@ -41,34 +50,32 @@ Covalently percolating crystals remain outside the validated examples.
 
 ### 1. Install
 
-Use Python 3.11 or newer. Install [LAMMPS2AMBER from PyPI](https://pypi.org/project/lammps2amber/):
+Use Python 3.11 or newer. Install the renamed project from GitHub:
 
 ```bash
-python -m pip install lammps2amber
-lammps2amber --version
-```
-
-For energy validation and the OpenMM example, install the optional dependencies:
-
-```bash
-python -m pip install 'lammps2amber[validation]'
-```
-
-Alternatively, install from the public repository:
-
-```bash
-git clone https://github.com/askforarun/LAMMPS2AMBER.git
-cd LAMMPS2AMBER
+git clone https://github.com/askforarun/LAMMPS2OpenMM.git
+cd LAMMPS2OpenMM
 python -m pip install '.[validation]'
+lammps2openmm --version
 ```
 
-The tutorial commands below use files in the repository. If you installed from
-PyPI, also clone the repository and run the tutorial from its root directory:
+The `validation` extra installs OpenMM. For conversion only, use
+`python -m pip install .`. The tutorial commands below use files in this checkout.
+
+Version 0.2.0 under the new `lammps2openmm` name is being prepared for PyPI.
+Once it is published, installation will be:
 
 ```bash
-git clone https://github.com/askforarun/LAMMPS2AMBER.git
-cd LAMMPS2AMBER
+python -m pip install lammps2openmm
+# Include OpenMM for validation:
+python -m pip install 'lammps2openmm[validation]'
 ```
+
+The previous published release remains
+[`lammps2amber` 0.1.1](https://pypi.org/project/lammps2amber/0.1.1/).
+The renamed package retains `from lammps2amber import convert, validate` and
+the `lammps2amber` command as compatibility aliases. New scripts should use
+`from lammps2openmm import convert, validate` and `lammps2openmm`.
 
 Validation additionally requires a LAMMPS executable with the `fourier`
 dihedral style and long-range electrostatics available. Select its name or
@@ -99,7 +106,7 @@ A residue block is `ATOMS:NAME:COUNT`. It describes consecutive atoms in
 | `--residue-block 4:ETH:1` | One residue named ETH, with four atoms | 13–16 |
 
 ```bash
-lammps2amber convert examples/binary_mixture.data \
+lammps2openmm convert examples/binary_mixture.data \
   --residue-block 4:ALK:3 --residue-block 4:ETH:1 \
   --out scratchpad/binary_amber
 ```
@@ -119,7 +126,7 @@ this mixture and the polymer example.
 ### 4. Compare energies
 
 ```bash
-lammps2amber validate examples/binary_mixture.data \
+lammps2openmm validate examples/binary_mixture.data \
   --amber scratchpad/binary_amber \
   --out scratchpad/binary_energy --lmp lmp --kspace ewald
 ```
@@ -293,7 +300,7 @@ comparison outside tolerance returns `comparison_passed=False`.
 
 ```python
 from pathlib import Path
-from lammps2amber import convert, validate
+from lammps2openmm import convert, validate
 
 snapshot = Path("examples/binary_mixture.data")
 bundle = Path("scratchpad/binary_api_amber")
@@ -376,17 +383,17 @@ The converted network passed validation; see the
 Conversion peaked at about 7.0 GB and took 4.4 minutes; validation peaked at
 about 7.3 GB and took 2 minutes. The commands below reproduce both steps.
 
-Run from the LAMMPS2AMBER repository root and set `HYDROGEL_REPO` to the
+Run from the LAMMPS2OpenMM repository root and set `HYDROGEL_REPO` to the
 hydrogel checkout. Use a new output directory for each run.
 
 ```bash
 export HYDROGEL_REPO=/path/to/hydrogel_simulation
 snapshot="$HYDROGEL_REPO/workspace/90a60f1bf1d090ebe85d2fc4030c00c7/data.anisocompression_lammps"
-python -m lammps2amber.percolation "$snapshot"
-lammps2amber convert "$snapshot" \
+python -m lammps2openmm.percolation "$snapshot"
+lammps2openmm convert "$snapshot" \
   --residue-block 150:PVA:2100 --residue-block 31:GLU:1050 \
   --out scratchpad/pva_glutaraldehyde_cli_amber
-lammps2amber validate "$snapshot" --amber scratchpad/pva_glutaraldehyde_cli_amber \
+lammps2openmm validate "$snapshot" --amber scratchpad/pva_glutaraldehyde_cli_amber \
   --out scratchpad/pva_glutaraldehyde_cli_energy --lmp lmp \
   --mix arithmetic --special-bonds amber
 ```
@@ -396,7 +403,7 @@ The equivalent Python API uses the same snapshot and residue blocks.
 ```python
 import os
 from pathlib import Path
-from lammps2amber import convert, validate
+from lammps2openmm import convert, validate
 
 snapshot = (
     Path(os.environ["HYDROGEL_REPO"])

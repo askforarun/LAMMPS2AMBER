@@ -6,7 +6,7 @@ import parmed
 import pytest
 
 REPO = Path(__file__).resolve().parents[1]
-from lammps2amber import convert
+from lammps2openmm import convert
 
 FIXTURE = REPO / "examples" / "binary_mixture.data"
 BLOCKS = [(4, "ALK", 3), (4, "ETH", 1)]

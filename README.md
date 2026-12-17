@@ -539,14 +539,17 @@ cite it if you use that system or its simulation protocol:
 
 > Sridhar, A. S. Crosslink-Density Effects in Hydroxyl-Rich Networks: A
 > Controlled-Topology Study of Dry Poly(vinyl alcohol)–Glutaraldehyde.
-> Manuscript prepared for *Macromolecules*, 2026.
+> *Macromolecules*, 2026. Published online 9 December 2026.
+> DOI: [10.1021/acs.macromol.6c02082](https://doi.org/10.1021/acs.macromol.6c02082).
 
 ```bibtex
-@unpublished{Sridhar2026PVAGlutaraldehyde,
+@article{Sridhar2026PVAGlutaraldehyde,
   author = {Sridhar, Arun Srikanth},
   title  = {Crosslink-Density Effects in Hydroxyl-Rich Networks: A
             Controlled-Topology Study of Dry Poly(vinyl alcohol)--Glutaraldehyde},
-  note   = {Manuscript prepared for Macromolecules},
+  journal = {Macromolecules},
+  doi     = {10.1021/acs.macromol.6c02082},
+  note    = {Published online 9 December 2026},
   year   = {2026}
 }
 ```

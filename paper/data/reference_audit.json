@@ -182,9 +182,11 @@
     {
       "number": 23,
       "key": "SridharNetworks2026",
-      "type": "misc",
-      "status": "Explicitly unpublished; no independent public record supplied",
-      "external_metadata_verified": false
+      "type": "article",
+      "status": "Published Macromolecules article; author, title, journal and online publication date verified through Crossref",
+      "external_metadata_verified": true,
+      "doi": "10.1021/acs.macromol.6c02082",
+      "published_online": "2026-12-09"
     }
   ],
   "undefined_keys": [],
@@ -195,11 +197,10 @@
     "Stored full 47-author AmberTools metadata, leaving display truncation to the bibliography style",
     "Enabled visible journal DOI links",
     "Added separate NonbondedForce API citation",
-    "Explicitly marked network study as unpublished",
+    "Replaced the former unpublished network citation with the published Macromolecules article DOI 10.1021/acs.macromol.6c02082",
     "Removed unused percolation bibliography entry after its manuscript section was removed"
   ],
   "remaining_limits": [
-    "Network-study title and status have no independently supplied public record",
     "Consensus does not independently resolve live software/documentation links; those were checked through official sources",
     "Correction/retraction checks are not an exhaustive guarantee; the identified SAMPL5 erratum is cited"
   ],
@@ -216,5 +217,11 @@
     "The Consensus report contains formal Unsupported labels for GLYCAM unscaled 1-4 interactions and PME methodology while quoting primary text that supports both. The correct scientific claims and issue years were retained; indexed labels were not treated as authoritative.",
     "Software/documentation availability and CelluloseForge tag-to-commit mapping were checked through official URLs independently of Consensus.",
     "The SAMPL5 erratum metadata is confirmed through Crossref and the publisher. Its full correction text was not accessible through the publisher preview."
+  ],
+  "updates": [
+    {
+      "date": "2026-12-17",
+      "change": "Author supplied published network-study DOI; verified through Crossref. The earlier unpublished-status limitation is superseded. No volume or page range is assigned in the checked metadata."
+    }
   ]
 }

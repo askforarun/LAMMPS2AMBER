@@ -26,13 +26,13 @@
     "mutation_detected.json": "080c3b0c09def51237e705adb145c93a865136ed30fa7e32c77a14c752c3ef82",
     "network_timing.json": "f9479408910cc034a776b109f32b15543db2c3caa40dfb38f1a39609880d4aa3",
     "mixture_energy.json": "7d714cb39f1c955661ffa103e376e58fcc792354ce42716aab840d64c1de7c03",
-    "reference_audit.json": "fb760fe57c29f582edee3a7e9b504fa9ef25b224e7ab9290a3b953e0edeed0c0"
+    "reference_audit.json": "926acf734d13d6f632cd69dac471eb8f02ec29cd1c0a93f9c0fea0cd9d0e3e0d"
   },
   "conversion_stage_directory": "scratchpad/preprint_refresh_20261215/results",
   "validation_stage_directory": "scratchpad/preprint_refresh_20261215/checked",
   "note": "Current snapshot hashes and original benchmark hashes are recorded separately; the numerical modules are identical across the project rename.",
   "source_archive": "lammps2openmm-source.tar.gz",
-  "source_archive_sha256": "82fada3ebd8bcfe9c611e3f8100dfe6cf9bcb1c09f37e8040d7ea49e8be66f4d",
+  "source_archive_sha256": "ac2ccc0d0d1aa5b6ac6a8cc8c3a64908e74349e871907c36111e3d70632d6d0e",
   "manuscript_author_statements": {
     "funding": "This work received no funding.",
     "competing_interests": "The author declares no competing financial interests.",

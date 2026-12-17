@@ -118,7 +118,7 @@ For the recorded network run, conversion takes \ConversionMinutes{}~min with a p
 
 \subsection{Scope and limitations}
 
-The results concern one configuration of each example. They do not validate equilibration, energy conservation, long-time dynamics, thermostats, barostats, or NPT virials. A single percolating network and a single finite-chain crystal slab are insufficient to establish coverage of all network or crystal chemistries. In particular, the cellulose result does not validate primitive crystals containing self-image or multiple-image bonds that the ordinary atom-pair representation cannot distinguish.
+Covalently percolating crystals can use the same OpenMM periodic bonded and 1--4 treatment when their force field and bond representation meet the stated input requirements. Each new crystal requires its own energy and force checks; the cellulose results here describe a finite-chain slab. Primitive cells with self-image bonds or distinct bonds to multiple images of the same atom pair require an image-labelled representation beyond the ordinary atom-pair input supported here. The reported checks concern single configurations and do not validate equilibration, energy conservation, long-time dynamics, thermostats, barostats, or NPT virials.
 
 The parser is not a general validator for every LAMMPS format or input-script model. A passing comparison establishes consistency only within the input domain and tolerances defined above.
 

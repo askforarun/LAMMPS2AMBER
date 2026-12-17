@@ -31,7 +31,7 @@
   "validation_stage_directory": "scratchpad/preprint_refresh_20261215/checked",
   "note": "Current snapshot hashes and original benchmark hashes are recorded separately; the numerical modules are identical across the project rename.",
   "source_archive": "lammps2openmm-source.tar.gz",
-  "source_archive_sha256": "d936de39918a44866e8242e71971082d069fc35becce0c49b480e248178afe00",
+  "source_archive_sha256": "e5c5b18c42404a46f673c21e7d6111a9eb0d25d0c3641b241a15478307123218",
   "manuscript_author_statements": {
     "funding": "This work received no funding.",
     "competing_interests": "The author declares no competing financial interests.",

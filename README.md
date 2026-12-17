@@ -36,7 +36,11 @@ energy, and force comparison between LAMMPS and OpenMM; see the
 A 3,078-atom finite-chain cellulose Iβ crystal slab also passes the
 LAMMPS–OpenMM checks and comparisons with an independent GLYCAM AMBER
 reference. See the [cellulose tutorial](examples/cellulose_ibeta_finite/README.md).
-Covalently percolating crystals remain outside the validated examples.
+Covalently percolating crystals can use the same OpenMM periodic bonded and
+1–4 workflow when their force field and bond representation satisfy the
+[input requirements](#input-requirements). The supplied cellulose example
+checks finite chains; a covalently periodic crystal needs its own energy and
+force validation.
 
 - [First conversion: a 16-atom mixture](#first-conversion-a-16-atom-mixture)
 - [Input requirements](#input-requirements)
@@ -350,8 +354,8 @@ GLYCAM AMBER reference by **+0.00010516 kcal/mol**. Native AMBER `sander` gives
 **+0.0001 kcal/mol** from its printed components (rounding bound **0.0007 kcal/mol**).
 The raw Forge and prepared Fourier inputs give identical LAMMPS energies and forces.
 The [recorded results](docs/validation/cellulose_ibeta.json) distinguish these
-comparisons and their settings. These checks cover a finite-chain crystal
-slab, not a covalently percolating crystal.
+comparisons and their settings. These measurements describe the supplied
+finite-chain crystal slab.
 
 ### Poly(vinyl alcohol)–glutaraldehyde percolating network
 

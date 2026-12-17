@@ -25,22 +25,23 @@ The Python API and command line share the same conversion and energy checks.
 | --- | --- | --- |
 | Export `.prmtop` and `.inpcrd` files. | Compare bonded terms and single-point LAMMPS and OpenMM energies and forces. | View a small example and understand a percolating polymer network. |
 
-**Validation status:** the 16-atom mixture passed an energy comparison.
-It also passed a single-point energy check with AmberTools 25 `sander`
-after unwrapping its boundary-crossing molecule; see the
-[AMBER engine check](#amber-engine-check).
-The 347,550-atom poly(vinyl alcohol)–glutaraldehyde (PVA–glutaraldehyde)
-network, which percolates in XYZ, converted successfully and passed the term,
-energy, and force comparison between LAMMPS and OpenMM; see the
-[reference results](#reference-results).
-A 3,078-atom finite-chain cellulose Iβ crystal slab also passes the
-LAMMPS–OpenMM checks and comparisons with an independent GLYCAM AMBER
-reference. See the [cellulose tutorial](examples/cellulose_ibeta_finite/README.md).
-Covalently percolating crystals can use the same OpenMM periodic bonded and
-1–4 workflow when their force field and bond representation satisfy the
-[input requirements](#input-requirements). The supplied cellulose example
-checks finite chains; a covalently periodic crystal needs its own energy and
-force validation.
+**Validated examples:**
+
+- **16-atom mixture:** passes the LAMMPS–OpenMM energy comparison and a native
+  AMBER `sander` single-point check after unwrapping its boundary-crossing
+  molecule. See the [AMBER engine check](#amber-engine-check).
+- **347,550-atom poly(vinyl alcohol)–glutaraldehyde network:** percolates in all
+  three box directions and passes the LAMMPS–OpenMM bonded-term, energy and
+  force checks. See the [reference results](#reference-results).
+- **3,078-atom finite-chain cellulose Iβ slab:** passes the LAMMPS–OpenMM checks
+  and comparisons with an independent GLYCAM AMBER reference. See the
+  [cellulose tutorial](examples/cellulose_ibeta_finite/README.md).
+
+**Percolating crystals:** the OpenMM workflow supports their periodic bonded
+and 1–4 interactions when the force field and bond representation meet the
+[input requirements](#input-requirements). The supplied cellulose fixture has
+finite chains; validate the energies and forces of each new periodic crystal
+with the same checks before simulation.
 
 - [First conversion: a 16-atom mixture](#first-conversion-a-16-atom-mixture)
 - [Input requirements](#input-requirements)

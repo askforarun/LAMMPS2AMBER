@@ -25,7 +25,8 @@
     "mutation_below_tolerance.json": "ca79b4df766703b6d09b967b89658982f907dbfae4e065763ef350e526e28ccb",
     "mutation_detected.json": "080c3b0c09def51237e705adb145c93a865136ed30fa7e32c77a14c752c3ef82",
     "network_timing.json": "f9479408910cc034a776b109f32b15543db2c3caa40dfb38f1a39609880d4aa3",
-    "mixture_energy.json": "7d714cb39f1c955661ffa103e376e58fcc792354ce42716aab840d64c1de7c03"
+    "mixture_energy.json": "7d714cb39f1c955661ffa103e376e58fcc792354ce42716aab840d64c1de7c03",
+    "reference_audit.json": "fb760fe57c29f582edee3a7e9b504fa9ef25b224e7ab9290a3b953e0edeed0c0"
   },
   "conversion_stage_directory": "scratchpad/preprint_refresh_20261215/results",
   "validation_stage_directory": "scratchpad/preprint_refresh_20261215/checked",

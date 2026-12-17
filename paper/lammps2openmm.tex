@@ -1,6 +1,9 @@
 \documentclass[journal=jcisd8,manuscript=article,layout=traditional]{achemso}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,booktabs,url}
+\usepackage[hidelinks]{hyperref}
+\setkeys{acs}{doi=true}
+\providecommand{\doi}[1]{\url{https://doi.org/#1}}
 \newcommand{\code}[1]{\texttt{#1}}
 \newcommand{\kcal}{kcal\,mol$^{-1}$}
 \newcommand{\forceunit}{kcal\,mol$^{-1}$\,\AA$^{-1}$}
@@ -21,7 +24,7 @@ LAMMPS2OpenMM converts supported LAMMPS data files for OpenMM while preserving p
 
 \section{Introduction}
 
-Models are commonly constructed in one molecular simulation engine and evaluated in another. File conversion is only one part of that transfer: the same coordinates and named force field can give different energies when units, parameter conventions, exclusions, or nonbonded settings differ. The SAMPL5 engine comparison demonstrated the importance of matching these choices.\cite{Shirts2017} Our related AMBER2LAMMPS tool addresses transfer in the AMBER-to-LAMMPS direction.\cite{SridharAMBER2LAMMPS2026}
+Models are commonly constructed in one molecular simulation engine and evaluated in another. File conversion is only one part of that transfer: the same coordinates and named force field can give different energies when units, parameter conventions, exclusions, or nonbonded settings differ. The SAMPL5 engine comparison demonstrated the importance of matching these choices.\cite{Shirts2017,ShirtsErratum2017} Our related AMBER2LAMMPS tool addresses transfer in the AMBER-to-LAMMPS direction.\cite{SridharAMBER2LAMMPS2026}
 
 Several existing packages address related parts of this workflow. InterMol provides molecular-simulation format conversion, including native translations among LAMMPS, GROMACS, and Desmond, and uses ParmEd for AMBER-related routes.\cite{InterMolSoftware,Shirts2017} ParmEd provides topology and parameter manipulation and conversion between formats, including GROMACS and AMBER; it supplies the AMBER-writing stage used here.\cite{ParmEdSoftware} TopoTools and Moltemplate support topology manipulation and construction of LAMMPS models.\cite{LAMMPSEcosystem} Building on this machinery, LAMMPS2OpenMM combines selectable AMBER/GLYCAM 1--4 conventions, source-to-output parameter checks, and explicit periodic settings for bonded terms and 1--4 exceptions in OpenMM. The network experiment tests the consequence of omitting the exception setting even when bonded energies agree. We do not comparatively benchmark InterMol or ParmEd or claim that they cannot represent this system.
 
@@ -66,7 +69,7 @@ These are numerical acceptance criteria, not proofs of exact Hamiltonian identit
 
 \subsection{Periodic force geometry}
 
-For the tested OpenMM AMBER reader, bonded forces and nonbonded exceptions were nonperiodic by default. The validator enables periodic geometry for harmonic bonds, harmonic angles, and periodic torsions, and separately enables it for 1--4 exceptions.
+For the tested OpenMM AMBER reader, bonded forces and nonbonded exceptions were nonperiodic by default. The validator enables periodic geometry for harmonic bonds, harmonic angles, and periodic torsions, and separately enables it for 1--4 exceptions.\cite{OpenMMNonbondedDocs}
 
 \subsection{Test systems and independent reference}
 

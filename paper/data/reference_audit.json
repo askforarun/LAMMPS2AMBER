@@ -1,0 +1,220 @@
+{
+  "checked_on": "2026-12-17",
+  "consensus_thread_url": "https://consensus.app/search/please-independently-verify-this-public-reference-/G50Cq7YsQmKqsKdXqLUYrw/",
+  "scope": "Consensus received public bibliographic details only. Citation placement and rendered order were checked locally; public DOI records and software URLs were verified independently.",
+  "references": [
+    {
+      "number": 1,
+      "key": "Shirts2017",
+      "type": "article",
+      "doi": "10.1007/s10822-016-9977-1",
+      "status": "DOI metadata verified with Crossref; issue year used for journal citations",
+      "external_metadata_verified": true
+    },
+    {
+      "number": 2,
+      "key": "ShirtsErratum2017",
+      "type": "article",
+      "doi": "10.1007/s10822-017-0043-4",
+      "status": "DOI metadata verified with Crossref; issue year used for journal citations",
+      "external_metadata_verified": true
+    },
+    {
+      "number": 3,
+      "key": "SridharAMBER2LAMMPS2026",
+      "type": "misc",
+      "doi": "10.26434/chemrxiv.15012471/v1",
+      "status": "DOI metadata verified with Crossref; issue year used for journal citations",
+      "external_metadata_verified": true
+    },
+    {
+      "number": 4,
+      "key": "InterMolSoftware",
+      "type": "misc",
+      "status": "Official software/documentation URL verified",
+      "external_metadata_verified": true,
+      "url": "https://api.github.com/repos/shirtsgroup/InterMol"
+    },
+    {
+      "number": 5,
+      "key": "ParmEdSoftware",
+      "type": "misc",
+      "status": "Official software/documentation URL verified",
+      "external_metadata_verified": true,
+      "url": "https://api.github.com/repos/ParmEd/ParmEd"
+    },
+    {
+      "number": 6,
+      "key": "LAMMPSEcosystem",
+      "type": "misc",
+      "status": "Official software/documentation URL verified",
+      "external_metadata_verified": true,
+      "url": "https://www.lammps.org/ecosystem/prepost/"
+    },
+    {
+      "number": 7,
+      "key": "Thompson2022",
+      "type": "article",
+      "doi": "10.1016/j.cpc.2021.108171",
+      "status": "DOI metadata verified with Crossref; issue year used for journal citations",
+      "external_metadata_verified": true
+    },
+    {
+      "number": 8,
+      "key": "Eastman2024",
+      "type": "article",
+      "doi": "10.1021/acs.jpcb.3c06662",
+      "status": "DOI metadata verified with Crossref; issue year used for journal citations",
+      "external_metadata_verified": true
+    },
+    {
+      "number": 9,
+      "key": "Wang2004",
+      "type": "article",
+      "doi": "10.1002/jcc.20035",
+      "status": "DOI metadata verified with Crossref; issue year used for journal citations",
+      "external_metadata_verified": true
+    },
+    {
+      "number": 10,
+      "key": "Kirschner2008",
+      "type": "article",
+      "doi": "10.1002/jcc.20820",
+      "status": "DOI metadata verified with Crossref; issue year used for journal citations",
+      "external_metadata_verified": true
+    },
+    {
+      "number": 11,
+      "key": "OpenMMForceDocs",
+      "type": "misc",
+      "status": "Official software/documentation URL verified",
+      "external_metadata_verified": true,
+      "url": "https://docs.openmm.org/latest/userguide/theory/02_standard_forces.html"
+    },
+    {
+      "number": 12,
+      "key": "LammpsSpecialBondsDocs",
+      "type": "misc",
+      "status": "Official software/documentation URL verified",
+      "external_metadata_verified": true,
+      "url": "https://docs.lammps.org/special_bonds.html"
+    },
+    {
+      "number": 13,
+      "key": "Abraham2015",
+      "type": "article",
+      "doi": "10.1016/j.softx.2015.06.001",
+      "status": "DOI metadata verified with Crossref; issue year used for journal citations",
+      "external_metadata_verified": true
+    },
+    {
+      "number": 14,
+      "key": "SridharLammpsToGro2026",
+      "type": "misc",
+      "status": "Official software/documentation URL verified",
+      "external_metadata_verified": true,
+      "url": "https://api.github.com/repos/askforarun/lammps_to_gro"
+    },
+    {
+      "number": 15,
+      "key": "Darden1993",
+      "type": "article",
+      "doi": "10.1063/1.464397",
+      "status": "DOI metadata verified with Crossref; issue year used for journal citations",
+      "external_metadata_verified": true
+    },
+    {
+      "number": 16,
+      "key": "Essmann1995",
+      "type": "article",
+      "doi": "10.1063/1.470117",
+      "status": "DOI metadata verified with Crossref; issue year used for journal citations",
+      "external_metadata_verified": true
+    },
+    {
+      "number": 17,
+      "key": "OpenMMNonbondedDocs",
+      "type": "misc",
+      "status": "Official software/documentation URL verified",
+      "external_metadata_verified": true,
+      "url": "https://docs.openmm.org/latest/api-python/generated/openmm.openmm.NonbondedForce.html"
+    },
+    {
+      "number": 18,
+      "key": "Nishiyama2002",
+      "type": "article",
+      "doi": "10.1021/ja0257319",
+      "status": "DOI metadata verified with Crossref; issue year used for journal citations",
+      "external_metadata_verified": true
+    },
+    {
+      "number": 19,
+      "key": "SridharCelluloseForge2026",
+      "type": "misc",
+      "doi": "10.26434/chemrxiv.15011884/v1",
+      "status": "DOI metadata verified with Crossref; issue year used for journal citations",
+      "external_metadata_verified": true
+    },
+    {
+      "number": 20,
+      "key": "CelluloseForgeSource",
+      "type": "misc",
+      "status": "Official software/documentation URL verified",
+      "external_metadata_verified": true,
+      "url": "https://api.github.com/repos/askforarun/cellulose-forge/commits/652ff761f08a0f8a715d0ae360f65eaad3c964df"
+    },
+    {
+      "number": 21,
+      "key": "LammpsCharmmDocs",
+      "type": "misc",
+      "status": "Official software/documentation URL verified",
+      "external_metadata_verified": true,
+      "url": "https://docs.lammps.org/dihedral_charmm.html"
+    },
+    {
+      "number": 22,
+      "key": "Case2023",
+      "type": "article",
+      "doi": "10.1021/acs.jcim.3c01153",
+      "status": "DOI metadata verified with Crossref; issue year used for journal citations",
+      "external_metadata_verified": true
+    },
+    {
+      "number": 23,
+      "key": "SridharNetworks2026",
+      "type": "misc",
+      "status": "Explicitly unpublished; no independent public record supplied",
+      "external_metadata_verified": false
+    }
+  ],
+  "undefined_keys": [],
+  "unused_entries": [],
+  "rendered_citation_order_verified": true,
+  "corrections": [
+    "Added published SAMPL5 erratum DOI 10.1007/s10822-017-0043-4",
+    "Stored full 47-author AmberTools metadata, leaving display truncation to the bibliography style",
+    "Enabled visible journal DOI links",
+    "Added separate NonbondedForce API citation",
+    "Explicitly marked network study as unpublished",
+    "Removed unused percolation bibliography entry after its manuscript section was removed"
+  ],
+  "remaining_limits": [
+    "Network-study title and status have no independently supplied public record",
+    "Consensus does not independently resolve live software/documentation links; those were checked through official sources",
+    "Correction/retraction checks are not an exhaustive guarantee; the identified SAMPL5 erratum is cited"
+  ],
+  "primary_checks": {
+    "CelluloseForge_v1.2.0_commit": "652ff761f08a0f8a715d0ae360f65eaad3c964df",
+    "journal_issue_years_confirmed": [
+      "Shirts2017",
+      "Kirschner2008",
+      "Thompson2022",
+      "Eastman2024"
+    ]
+  },
+  "independent_adjudication": [
+    "The Consensus report contains formal Unsupported labels for GLYCAM unscaled 1-4 interactions and PME methodology while quoting primary text that supports both. The correct scientific claims and issue years were retained; indexed labels were not treated as authoritative.",
+    "Software/documentation availability and CelluloseForge tag-to-commit mapping were checked through official URLs independently of Consensus.",
+    "The SAMPL5 erratum metadata is confirmed through Crossref and the publisher. Its full correction text was not accessible through the publisher preview."
+  ]
+}

@@ -55,26 +55,30 @@ with the same checks before simulation.
 
 ### 1. Install
 
-Use Python 3.11 or newer. Install the renamed project from GitHub:
+Use Python 3.11 or newer. Install a published release from PyPI with:
+
+```bash
+python -m pip install lammps2openmm
+lammps2openmm --version
+```
+
+Include the `validation` extra to install OpenMM for the energy checks:
+
+```bash
+python -m pip install 'lammps2openmm[validation]'
+```
+
+To install from source and obtain the tutorial input files:
 
 ```bash
 git clone https://github.com/askforarun/LAMMPS2OpenMM.git
 cd LAMMPS2OpenMM
 python -m pip install '.[validation]'
-lammps2openmm --version
 ```
 
-The `validation` extra installs OpenMM. For conversion only, use
-`python -m pip install .`. The tutorial commands below use files in this checkout.
-
-Version 0.2.0 under the new `lammps2openmm` name is being prepared for PyPI.
-Once it is published, installation will be:
-
-```bash
-python -m pip install lammps2openmm
-# Include OpenMM for validation:
-python -m pip install 'lammps2openmm[validation]'
-```
+For conversion only, omit the extra: `python -m pip install .`.
+The tutorial commands below use files from the repository root, including
+when the converter itself was installed from PyPI.
 
 The previous published release remains
 [`lammps2amber` 0.1.1](https://pypi.org/project/lammps2amber/0.1.1/).

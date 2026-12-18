@@ -556,4 +556,6 @@ cite it if you use that system or its simulation protocol:
 
 ## Author
 
-Arun Srikanth Sridhar — [Heriot-Watt University research profile](https://researchportal.hw.ac.uk/en/persons/arun-sridhar/).
+Arun Srikanth Sridhar, Postdoctoral Research Associate, Institute for Sustainable
+Building Design, School of Energy, Geoscience, Infrastructure and Society,
+Heriot-Watt University. [Research profile](https://researchportal.hw.ac.uk/en/persons/arun-sridhar/).
